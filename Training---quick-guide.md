@@ -13,18 +13,17 @@ After becoming familiar with the workflow, here is the list of commands to run i
 	
  (D) Transfer the folders just created:
 
-       $ cp -R ~/DeepLabCut-master/Generating_a_Training_Set/YOURexperimentNameTheDate-trainset95shuffle1 ~/DeepLabCut-master/pose-tensorflow/models/
+       $ cp -R YOURexperimentNameTheDate-trainset95shuffle1 ../pose-tensorflow/models/
 
-       $ cp -R ~/DeepLabCut-master/Generating_a_Training_Set/UnaugmentedDataSet_YOURexperimentNameTheDate/ ~/DeepLabCut-master/pose-tensorflow/models/
+       $ cp -R UnaugmentedDataSet_YOURexperimentNameTheDate/ ../pose-tensorflow/models/
  
 (E) Download the pre-trained weights (if not already done): 
   
-      $ cd ..
-      $ cd pose-tensorflow/models/pretrained
+      $ cd ../pose-tensorflow/models/pretrained
       $ ./download.sh
 	 
 (F) Train: 
 
-      $ cd pose-tensorflow/models/YOURexperimentNameTheDate-trainset95shuffle1/train #change this to your folder name!
+      $ cd ../YOURexperimentNameTheDate-trainset95shuffle1/train #change this to your folder name!
       $ TF_CUDNN_USE_AUTOTUNE=0 CUDA_VISIBLE_DEVICES=0 python3 ../../../train.py 
 	 
