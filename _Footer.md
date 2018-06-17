@@ -1,0 +1,1 @@
+![](https://static1.squarespace.com/static/57f6d51c9f74566f55ecf271/t/5ac003906d2a73e772aa5db5/1522533321756/exampleresult.png?format=500w)
