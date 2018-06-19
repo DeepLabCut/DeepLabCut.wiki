@@ -1,7 +1,5 @@
 In the folder **"Evaluation-tools"**, you will find code to evaluate the performance of the trained network on the whole data set (train and test images).
 
-     $ cd ../../.. #go to Evaluation-tools folder
-
      $ CUDA_VISIBLE_DEVICES=0 python3 Step1_EvaluateModelonDataset.py #to evaluate your model [needs TensorFlow <1.2]
      $ python3 Step2_AnalysisofResults.py  #to compute test & train errors for your trained model 
 
