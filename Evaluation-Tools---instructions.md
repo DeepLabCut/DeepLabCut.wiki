@@ -21,6 +21,10 @@ For extracting posture from a folder with videos:
 
  To make labeled videos:
 
-     $ python3 MakingLabeledVideo.py #this makes pretty videos (you can change mark size, color maps, and alpha labels in this script as well)
+     $ python3 MakingLabeledVideo.py #this makes pretty videos (you can change mark size, color maps, and alpha labels in this script as well) 
 
+     
 
+NOTE: if you are using the Docker container, and did not change the FFMEG binding, this will fail (i.e. it will label frames, but not make the video); you can either run outside the docker, or bind the download file correctly (see Docker4DeepLabCut for more info).
+
+     $ python3 MakingLabeledVideo.py #fast but less flexible 
