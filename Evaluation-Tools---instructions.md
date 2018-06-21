@@ -1,11 +1,15 @@
 In the folder **"Evaluation-tools"**, you will find code to evaluate the performance of the trained network on the whole data set (train and test images).
 
-*For steps that require CUDA, if you are using the Docker container https://github.com/MMathisLab/Docker4DeepLabCut, run step that say "CUDA_VISIBLE_DEVICES.." inside the container. 
+*For steps that require CUDA, if you are using the Docker container https://github.com/MMathisLab/Docker4DeepLabCut, run steps that say "CUDA_VISIBLE_DEVICES.." inside the container. We run all the network analysis steps listed below in the container:
+
+**NETWORK EVALUATION:** 
 
      $ CUDA_VISIBLE_DEVICES=0 python3 Step1_EvaluateModelonDataset.py #to evaluate your model [needs TensorFlow <1.2]
 
      $ python3 Step2_AnalysisofResults.py  #to compute test & train errors for your trained model 
 
+
+**NOVEL VIDEO ANALYSIS:** 
 
 After successfully training and finding low generalization error for the network, you can extract labeled points and poses from all videos and plot them above frames. Of course one can use the extracted poses in many other ways.
 
@@ -27,4 +31,4 @@ For extracting posture from a folder with videos:
 
 NOTE: if you are using the Docker container, and did not change the FFMEG binding, this will fail (i.e. it will label frames, but not make the video); you can either run outside the docker, or bind the download file correctly (see Docker4DeepLabCut for more info).
 
-     $ python3 MakingLabeledVideo.py #fast but less flexible 
+     $ python3 MakingLabeledVideo_fast.py #fast but less flexible 
