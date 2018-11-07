@@ -2,9 +2,19 @@
 
 Here are some **Troubleshooting tips for DeepLabCut 2.0:**
 
-TIPS:  With the Jupyter Notebooks provided on GitHub, they are fully “run" so the user can see expected outputs.They are also annotated with potential errors and considerations. Additionally, with testing of the Notebooks onColaboratory (https://colab.research.google.com) the user can directly search for any error messages that arise, as typically they involve TensorFlow or other packages not managed by these authors.  
+TIPS: The Jupyter Notebooks provided are fully “run" so you can see expected outputs. They are also annotated with potential errors and considerations. Additionally, with testing of the Notebooks on Colaboratory (https://colab.research.google.com) the user can directly search for any error messages that arise, as typically they involve TensorFlow or other packages not managed by these authors. Please check the GitHub open/closed issues as well! 
 
-Please check the GitHub issues as well! 
+You can also always get more info about any function with: 
+
+### HELP:
+
+In ipython/Jupyter notebook:
+
+``deeplabcut.nameofthefunction?``
+
+In Python:
+
+``help(deeplabcut.nameofthefunction)``
 
 
 **DeepLabCut Installation:**
