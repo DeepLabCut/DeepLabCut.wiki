@@ -40,7 +40,7 @@ The path must be a string that is passed for videos and for the working director
 
 ``` `C:\\Users\\computername\\Videos\\reachingvideo1.avi' ```
 
-Training the network (stopping training):
+**Training the network (stopping training):**
 
 KeyboardInterrupt. Stopping training causes (seemingly many) error messages. These are normal, as you've interrupted the process by hitting CTRL+C or it reached the end point (default 1.03 M iterations)
 
