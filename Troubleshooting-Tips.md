@@ -29,6 +29,8 @@ Access Denied. Insufficient permission to create directories. This error is spec
 
 TensorFlow session or import errors. TensorFlow, CUDA & Driver versions & When you install TensorFlow, you must have the correct CUDA library and driver for the GPU card. & Check the following guide: https://developer.nvidia.com/cuda-toolkit-archive.
 
+Windows: one user reports an issue with PyTables (i.e. here) ``pd.read_hdf(path)``. The solution was to upgrade tables from 3.4.4 to 3.4.5.dev using: ``pip install git+https://github.com/PyTables/PyTables``
+
 **Create New Project:**
 
 FilesExistsError.  When creating a project, if you do not encase the video path with [ ], it will create a corrupt directory! Delete the corrupt directory and correct the error by placing the video/s inside brackets [ ].
