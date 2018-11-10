@@ -31,6 +31,8 @@ TensorFlow session or import errors. TensorFlow, CUDA & Driver versions & When y
 
 Windows: one user reports an issue with PyTables (i.e. here) ``pd.read_hdf(path)``. The solution was to upgrade tables from 3.4.4 to 3.4.5.dev using: ``pip install git+https://github.com/PyTables/PyTables``
 
+Although we formally support Ubuntu and Windows, DeepLabCut can be installed on MacOS. See more here: https://github.com/AlexEMG/DeepLabCut/issues/101
+
 **Create New Project:**
 
 FilesExistsError.  When creating a project, if you do not encase the video path with [ ], it will create a corrupt directory! Delete the corrupt directory and correct the error by placing the video/s inside brackets [ ].
