@@ -19,45 +19,45 @@ In Python:
 
 **DeepLabCut Installation:**
 
-"import deeplabcut" fails in Jupyter Notebook If you installed deeplabcut in a conda environment, you need to switch to that environment within Jupyter (go to Kernel > change Kernel). If this is not possible first run:conda install nb_condathen restart the terminal, and then in Jupyter now you can change the kernel to specific environments in Jupyter
+**"import deeplabcut" fails in Jupyter Notebook** If you installed deeplabcut in a conda environment, you need to switch to that environment within Jupyter (go to Kernel > change Kernel). If this is not possible first run:conda install nb_condathen restart the terminal, and then in Jupyter now you can change the kernel to specific environments in Jupyter
 
-.bash: git: command not found. Git is not installed on the computer. Install git using https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
+**.bash: git: command not found.** Git is not installed on the computer. Install git using https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
 
-conda: command not found. Anaconda is not installed on the computer. Install Anaconda using https://conda.io/docs/user-guide/install/index.htmlDuring labeling videos,OSError: [WinError 6] The handle is invalid.  This happens on some Windows installation if ffmeg is not installed correctly. Please install ffmeghttps://video.stackexchange.com/questions/20495
+**conda: command not found.** Anaconda is not installed on the computer. Install Anaconda using https://conda.io/docs/user-guide/install/index.htmlDuring labeling videos,OSError: [WinError 6] The handle is invalid.  This happens on some Windows installation if ffmeg is not installed correctly. Please install ffmeghttps://video.stackexchange.com/questions/20495
 
-Access Denied. Insufficient permission to create directories. This error is specific to the users of Windows operating system. Open command prompt with administrative rights. Use `Run as administrator' while opening the command prompt.
+**Access Denied. Insufficient permission to create directories.** This error is specific to the users of Windows operating system. Open command prompt with administrative rights. Use `Run as administrator' while opening the command prompt.
 
-TensorFlow session or import errors. TensorFlow, CUDA & Driver versions & When you install TensorFlow, you must have the correct CUDA library and driver for the GPU card. & Check the following guide: https://developer.nvidia.com/cuda-toolkit-archive.
+**TensorFlow session or import errors.** TensorFlow, CUDA & Driver versions & When you install TensorFlow, you must have the correct CUDA library and driver for the GPU card. & Check the following guide: https://developer.nvidia.com/cuda-toolkit-archive.
 
-Windows: one user reports an issue with PyTables (i.e. here) ``pd.read_hdf(path)``. The solution was to upgrade tables from 3.4.4 to 3.4.5.dev using: ``pip install git+https://github.com/PyTables/PyTables``
+**Windows:** one user reports an issue with **PyTables** (i.e. here) ``pd.read_hdf(path)``. The solution was to upgrade tables from 3.4.4 to 3.4.5.dev using: ``pip install git+https://github.com/PyTables/PyTables``
 
-Although we formally support Ubuntu and Windows, DeepLabCut can be installed on MacOS. See more here: https://github.com/AlexEMG/DeepLabCut/issues/101
+Although we formally support Ubuntu and Windows, DeepLabCut can be installed on **MacOS**. See more here: https://github.com/AlexEMG/DeepLabCut/issues/101
 
 **Create New Project:**
 
-FilesExistsError.  When creating a project, if you do not encase the video path with [ ], it will create a corrupt directory! Delete the corrupt directory and correct the error by placing the video/s inside brackets [ ].
+**FilesExistsError.**  When creating a project, if you do not encase the video path with [ ], it will create a corrupt directory! Delete the corrupt directory and correct the error by placing the video/s inside brackets [ ].
 
 The path must be a string that is passed for videos and for the working directory. If not, you will get errors!
  **i.e. in windows enter paths by either:**
 
 ```r `C:\Users\computername\Videos\reachingvideo1.avi' ```
 
-``` `C:\\Users\\computername\\Videos\\reachingvideo1.avi' ```
+``` `C:\\Users\\computername\\Videos\\reachingvideo1.avi' ``` (i.e. double backslashes \ \ between C: and Users)
 
 **Training the network (stopping training):**
 
-KeyboardInterrupt. Stopping training causes (seemingly many) error messages. These are normal, as you've interrupted the process by hitting CTRL+C or it reached the end point (default 1.03 M iterations)
+**KeyboardInterrupt.** Stopping training causes (seemingly many) error messages. These are normal, as you've interrupted the process by hitting CTRL+C or it reached the end point (default 1.03 M iterations)
 
 **Evaluate the trained network:**
 
-Could not load matplotlib icon: ... In Jupyter notebooks or in the terminal this is just a warning, but the plots are being made elsewhere. We do not suppress error messages by default.
+**Could not load matplotlib icon: ...** In Jupyter notebooks or in the terminal this is just a warning, but the plots are being made elsewhere. We do not suppress error messages by default.
 
 **Video Analysis:**
 
-The videos are analyzed. When using deeplabcut.analyze_videos make sure DeepLabCut looks for the right type of videos. Perhaps change the videotype accordingly. For instance, add: videotype=`.mp4'
+**The videos are analyzed.** When using deeplabcut.analyze_videos make sure DeepLabCut looks for the right type of videos. Perhaps change the videotype accordingly. For instance, add: videotype=`.mp4'
 
 
-SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape
+**SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape**
 
 **In windows enter paths by either:**
 
