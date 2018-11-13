@@ -48,6 +48,20 @@ The path must be a string that is passed for videos and for the working director
 
 **KeyboardInterrupt.** Stopping training causes (seemingly many) error messages. These are normal, as you've interrupted the process by hitting CTRL+C or it reached the end point (default 1.03 M iterations)
 
+
+**Weights not downloaded.** If you get permission errors (or ValueError: The passed save_path is not a valid checkpoint: xxx\Deeplabcut\lib\site-packages\deeplabcut\pose_estimation_tensorflow\models\pretrained\resnet_v1_50.ckpt) when you run training, first check if the **RestNet weights downloaded**. As some docker containers might not have privileges for this (it can be user specific). They should be under 'init_weights' (see path in the pose_cfg.yaml file).
+
+see more here: https://github.com/MMathisLab/Docker4DeepLabCut2.0#using-the-docker-for-training-and-video-analysis
+
+You can "cd" in the terminal to this location! i.e. copy and paste this in: "cd usr/local/lib/python3.6/dist-packages/deeplabcut/pose_estimation_tensorflow/models/pretrained/ "
+
+And if you type "ls" to see the list of files, you should see the resnet: resnet_v1_50.ckpt
+
+If it is not there, **run "sudo download.sh" then change the permissions: "sudo chown yourusername:yourusername resnet_v1_50.ckpt"**
+
+Troubleshooting (2):
+if it appears the training does not start (i.e. "Starting training..." does not print immediately), then you have another session running on your GPU. Go check "nvidia-smi" and look at the process names. You can only have 1 per GPU!)
+
 **Evaluate the trained network:**
 
 **Could not load matplotlib icon: ...** In Jupyter notebooks or in the terminal this is just a warning, but the plots are being made elsewhere. We do not suppress error messages by default.
