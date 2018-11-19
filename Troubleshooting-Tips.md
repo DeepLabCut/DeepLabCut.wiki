@@ -46,7 +46,7 @@ The path must be a string that is passed for videos and for the working director
 
 **GUI: Labeling**
 
-GUI across platforms and screen sizes can be challenging to accommodate, so there may be some troubleshooting involved to get the display correct. Right now, the GUI first reads the size of your screen, **assuming 1 screen**, the loads the GUI as a scaled size of your screen (roughly ~80-90% of the screen should be filled). If you have two screens, both in landscape mode, you can set the variable ``Screens=2``. If you have a less traditional set up, i.e. on top, or portrait orientation, you need to change the ``displaysize`` variable yourself. To do so, open the code ``labeling_toolbox.py`` (it will be where you installed DeepLabCut, often in your site-packages) and at the top of the code, remove the ``#`` here:
+GUIs across platforms and screen sizes can be challenging to accommodate (at least for us!), so there may be some troubleshooting involved to get the display correct. Right now, the GUI first reads the size of your screen, **assuming 1 screen**, the loads the GUI as a scaled size of your screen (roughly ~80-90% of the screen should be filled). If you have two screens, both in landscape mode, you can set the variable ``Screens=2``. If you have a less traditional set up, i.e. on top, or portrait orientation, you need to change the ``displaysize`` variable yourself. To do so, open the code ``labeling_toolbox.py`` (it will be where you installed DeepLabCut, often in your site-packages) and at the top of the code, remove the ``#`` here:
 
 ``#minic small screen: 
 #displaysize = (720, 500) ``
@@ -59,7 +59,7 @@ class MainFrame(wx.Frame):
     def __init__(self, parent, config,Screens,scale_w,scale_h):
         displaysize = wx.GetDisplaySize()
 
-On Ubuntu, it loads the GUI aligned to the bottom of the screen, like so: 
+If on Windows, you may just need to move the screen up, and drag the lower corner down to see the bottom row of buttons. 
 
 
 **Training the network (stopping training):**
