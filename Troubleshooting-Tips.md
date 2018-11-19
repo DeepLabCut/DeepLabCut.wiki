@@ -59,7 +59,7 @@ class MainFrame(wx.Frame):
     def __init__(self, parent, config,Screens,scale_w,scale_h):
         displaysize = wx.GetDisplaySize()
 
-If on Windows, you may just need to move the screen up, and drag the lower corner down to see the bottom row of buttons. 
+If on Windows, you may just need to move the screen up, and drag the lower corner down to see the bottom row of buttons. If you can't see all the buttons, you can pass the variable winHack (see more here: https://github.com/AlexEMG/DeepLabCut/blob/master/docs/functionDetails.md#d-label-frames)
 
 
 **Training the network (stopping training):**
