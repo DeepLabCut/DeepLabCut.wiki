@@ -19,7 +19,7 @@ In Python:
 
 **DeepLabCut Installation:**
 
-**"import deeplabcut" fails in Jupyter Notebook** If you installed deeplabcut in a conda environment, you need to switch to that environment within Jupyter (go to Kernel > change Kernel). If this is not possible first run:conda install nb_condathen restart the terminal, and then in Jupyter now you can change the kernel to specific environments in Jupyter
+**"import deeplabcut" fails in Jupyter Notebook** If you installed deeplabcut in a conda environment, you need to switch to that environment within Jupyter (go to Kernel > change Kernel). If this is not possible first run: `conda install nb_conda` then restart the terminal, and then in Jupyter now you can change the kernel to specific environments in Jupyter
 
 **.bash: git: command not found.** Git is not installed on the computer. Install git using https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
 
@@ -38,7 +38,7 @@ Although we tested on Ubuntu 16.04 LTS and Windows 10, DeepLabCut *can* be insta
 **FilesExistsError.**  When creating a project, if you do not encase the video path with [ ], it will create a corrupt directory! Delete the corrupt directory and correct the error by placing the video/s inside brackets [ ].
 
 The path must be a string that is passed for videos and for the working directory. If not, you will get errors!
- **i.e. in windows enter paths by either:**
+ **i.e. in Windows enter paths by either:**
 
 ```r `C:\Users\computername\Videos\reachingvideo1.avi' ```
 
@@ -46,9 +46,9 @@ The path must be a string that is passed for videos and for the working director
 
 **GUI: Labeling**
 
-GUIs across platforms and screen sizes can be challenging to accommodate (at least for us!), so there may be some troubleshooting involved to get the display correct. Right now, the GUI first reads the size of your screen, **assuming 1 screen**, the loads the GUI as a scaled size of your screen (roughly ~80-90% of the screen should be filled). If you have two screens, both in landscape mode, you can set the variable ``Screens=2``. If you have a less traditional set up, i.e. on top, or portrait orientation, you need to change the ``displaysize`` variable yourself. To do so, open the code ``labeling_toolbox.py`` (it will be where you installed DeepLabCut, often in your site-packages) and at the top of the code, remove the ``#`` here:
+GUIs across platforms and screen sizes can be challenging to accommodate (at least for us!), so there may be some troubleshooting involved to get the display size correct. Right now, the GUI first reads the size of your screen, **assuming 1 screen**, the loads the GUI as a scaled size of your screen (roughly ~80-90% of the screen should be filled). If you have two screens, both in landscape mode, you can set the variable ``Screens=2``. If you have a less traditional set up, i.e. on top, or portrait orientation, you need to change the ``displaysize`` variable yourself. To do so, open the code ``labeling_toolbox.py`` (it will be where you installed DeepLabCut, often in your site-packages) and at the top of the code, remove the ``#`` here:
 
-``#minic small screen: 
+``#mimic small screen: 
 #displaysize = (720, 500) ``
 
 And place a ``#`` in front of displaysize here: 
@@ -59,7 +59,7 @@ class MainFrame(wx.Frame):
     def __init__(self, parent, config,Screens,scale_w,scale_h):
         displaysize = wx.GetDisplaySize()
 
-If on Windows, you may just need to move the screen up, and drag the lower corner down to see the bottom row of buttons. If you can't see all the buttons, you can pass the variable winHack (see more here: https://github.com/AlexEMG/DeepLabCut/blob/master/docs/functionDetails.md#d-label-frames, and how it works: https://youtu.be/quZGGLaittQ)
+If on Windows, you may just need to move the screen up, and drag the lower corner down to see the bottom row of buttons. If you can't see all the buttons, you can pass the variable `winHack` (see more here: https://github.com/AlexEMG/DeepLabCut/blob/master/docs/functionDetails.md#d-label-frames, and how it works: https://youtu.be/quZGGLaittQ)
 
 
 **Training the network (stopping training):**
