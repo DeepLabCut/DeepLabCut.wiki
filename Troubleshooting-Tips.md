@@ -86,7 +86,10 @@ if it appears the training does not start (i.e. "Starting training..." does not 
 
 **Video Analysis:**
 
-**The videos are analyzed.** When using deeplabcut.analyze_videos make sure DeepLabCut looks for the right type of videos. Perhaps change the videotype accordingly. For instance, add: videotype=`.mp4'
+**The videos are analyzed.** When using deeplabcut.analyze_videos make sure DeepLabCut looks for the right type of videos. Perhaps change the videotype accordingly. For instance, add: ``videotype=`.mp4'``
+
+``**Traceback**`` ...``--> 153 DataMachine = pd.read_hdf(resultsfilename,'df_with_missing')`` ... ``ValueError: Cannot feed value of shape (1, 777, 1382, 4) for Tensor 'Placeholder:0', which has shape '(1, ?, ?, 3)''' 
+- This error can happen for several reasons: (1) your video has 4 channels, not 3 i.e. RGB, or (2) you need to change the videotype=yourvideo type, i.e. ``videotype=`.mp4'``
 
 
 **SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape**
