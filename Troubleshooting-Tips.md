@@ -98,3 +98,7 @@ if it appears the training does not start (i.e. "Starting training..." does not 
 ``` `C:\\Users\\computername\\Videos\\reachingvideo1.avi' ```
 
 see also: https://stackoverflow.com/questions/1347791/
+
+**Outlier Extraction** 
+
+In Windows, you need to run most all the steps with ADMIN rights (i.e. when you open `cwd` you need to run as admin. You can get a [WinError 5] or [WinError 6] if not!  
