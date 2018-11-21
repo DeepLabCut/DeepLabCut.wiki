@@ -93,7 +93,7 @@ if it appears the training does not start (i.e. "Starting training..." does not 
 
 **In windows enter paths by either:**
 
-```r `C:\Users\computername\Videos\reachingvideo1.avi' ```
+```r`C:\Users\computername\Videos\reachingvideo1.avi' ```
 
 ``` `C:\\Users\\computername\\Videos\\reachingvideo1.avi' ```
 
