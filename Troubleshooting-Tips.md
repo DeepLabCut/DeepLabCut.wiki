@@ -67,7 +67,10 @@ If on Windows, you may just need to move the screen up, and drag the lower corne
 **KeyboardInterrupt.** Stopping training causes (seemingly many) error messages. These are normal, as you've interrupted the process by hitting CTRL+C or it reached the end point (default 1.03 M iterations)
 
 
-**Weights not downloaded.** If you get permission errors (or ValueError: The passed save_path is not a valid checkpoint: xxx\Deeplabcut\lib\site-packages\deeplabcut\pose_estimation_tensorflow\models\pretrained\resnet_v1_50.ckpt) when you run training, first check if the **RestNet weights downloaded**. As some docker containers might not have privileges for this (it can be user specific). They should be under 'init_weights' (see path in the pose_cfg.yaml file).
+**Weights not downloaded.** If you get permission errors (or ValueError: The passed save_path is not a valid checkpoint: xxx\Deeplabcut\lib\site-packages\deeplabcut\pose_estimation_tensorflow\models\pretrained\resnet_v1_50.ckpt) when you run training, first check if the **RestNet weights downloaded**. 
+
+This is an error more common in Windows, but some docker containers might not have privileges for this (it can be user specific). They should be under 'init_weights' (see path in the pose_cfg.yaml file).
+For Windows, also please install GITBASH https://gitforwindows.org/ and OPEN ``cmd`` by right-clicking "run as ADIM"
 
 see more here: https://github.com/MMathisLab/Docker4DeepLabCut2.0#using-the-docker-for-training-and-video-analysis
 
