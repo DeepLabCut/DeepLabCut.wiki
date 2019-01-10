@@ -31,7 +31,7 @@ In Python:
 
 **Windows:** one user reports an issue with **PyTables** (i.e. here) ``pd.read_hdf(path)``. The solution was to upgrade tables from 3.4.4 to 3.4.5.dev using: ``pip install git+https://github.com/PyTables/PyTables``
 
-Although we tested on Ubuntu 16.04 LTS and Windows 10, DeepLabCut *can* be installed on **MacOS**, but currently the GUIs are not well supported. See more here: https://github.com/AlexEMG/DeepLabCut/issues/101
+**MacOS:** Although we tested on Ubuntu 16.04 LTS and Windows 10, DeepLabCut *can* be installed on **MacOS**, but currently, the GUIs are not (well) supported. See more here: https://github.com/AlexEMG/DeepLabCut/issues/101#issuecomment-437628340, and here: https://github.com/AlexEMG/DeepLabCut/issues/141 (currently, MacOS does not work for the GUIs, but this is a WIP)
 
 **Create New Project:**
 
