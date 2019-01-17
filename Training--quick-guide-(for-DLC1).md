@@ -1,3 +1,5 @@
+** This is only for DeepLabCut1.0!" 
+
 After becoming familiar with the workflow, here is the list of commands to run in the terminal for training. You will need to adjust the **myconfig.py** file first (and you will need to adjust your folder names below accordingly):
   
  (A) Place your videos in the folder DeepLabCut-master/Generating_a_Training_Set, then select and label frames:
