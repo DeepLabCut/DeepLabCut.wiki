@@ -13,7 +13,7 @@ In ipython/Jupyter notebook:
 
 ``deeplabcut.nameofthefunction?``
 
-In Python:
+In Python & pythonw (MacOS):
 
 ``help(deeplabcut.nameofthefunction)``
 
