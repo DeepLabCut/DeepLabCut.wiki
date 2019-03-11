@@ -26,7 +26,7 @@ In Python:
 
 **conda: command not found.** Anaconda is not installed on the computer. Install Anaconda using https://conda.io/docs/user-guide/install/index.htmlDuring labeling videos,OSError: [WinError 6] The handle is invalid.  This happens on some Windows installation if ffmeg is not installed correctly. Please install ffmeghttps://video.stackexchange.com/questions/20495
 
-**Access Denied. Insufficient permission to create directories.** This error is specific to the users of Windows operating system. Open command prompt with administrative rights. Use `Run as administrator' while opening the command prompt.
+**Access Denied. Insufficient permission to create directories. OSError: symbolic link privilege not held.** This error is specific to the users of Windows operating system. Open command prompt with administrative rights. Use `Run as administrator' while opening the command prompt.
 
 **TensorFlow session or import errors.** TensorFlow, CUDA & Driver versions & When you install TensorFlow, you must have the correct CUDA library and driver for the GPU card. & Check the following guide: https://developer.nvidia.com/cuda-toolkit-archive.
 
