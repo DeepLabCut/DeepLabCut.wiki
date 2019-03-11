@@ -24,7 +24,9 @@ In Python & pythonw (MacOS):
 
 **.bash: git: command not found.** Git is not installed on the computer. Install git using https://git-scm.com/book/en/v2/Getting-Started-Installing-Git
 
-**conda: command not found.** Anaconda is not installed on the computer. Install Anaconda using https://conda.io/docs/user-guide/install/index.htmlDuring labeling videos,OSError: [WinError 6] The handle is invalid.  This happens on some Windows installation if ffmeg is not installed correctly. Please install ffmeghttps://video.stackexchange.com/questions/20495
+**conda: command not found.** Anaconda is not installed on the computer. Install Anaconda using https://conda.io/docs/user-guide/install/index.html
+
+During labeling videos, **OSError: [WinError 6] The handle is invalid.**  This happens on some Windows installation if ffmeg is not installed correctly. Please install ffmeghttps://video.stackexchange.com/questions/20495
 
 **Access Denied. Insufficient permission to create directories. OSError: symbolic link privilege not held.** This error is specific to the users of Windows operating system. Open command prompt with administrative rights. Use `Run as administrator' while opening the command prompt.
 
@@ -32,8 +34,8 @@ In Python & pythonw (MacOS):
 
 **Windows:** one user reports an issue with **PyTables** (i.e. here) ``pd.read_hdf(path)``. The solution was to upgrade tables from 3.4.4 to 3.4.5.dev using: ``pip install git+https://github.com/PyTables/PyTables``
 
-**MacOS:** Although we tested on Ubuntu 16.04 LTS and Windows 10, DeepLabCut *can* be installed on **MacOS**, but currently, the GUIs are not (well) supported. See more here: https://github.com/AlexEMG/DeepLabCut/issues/101#issuecomment-437628340, and here: https://github.com/AlexEMG/DeepLabCut/issues/141 
-New! As of 2.0.5 MacOS is supported!
+**New! As of 2.0.5 MacOS is supported!** For previous versions, MacOS was not supported. See here: https://github.com/AlexEMG/DeepLabCut/issues/101#issuecomment-437628340, and here: https://github.com/AlexEMG/DeepLabCut/issues/141 
+
 
 **Launching Jupyter Notebooks:**
 ERROR:browser_gpu_channel_host_factory.cc(103)] Failed to launch GPU process.
