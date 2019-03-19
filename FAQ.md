@@ -1,4 +1,7 @@
-Please also see the Troubleshooting Tips page, and check out the forum: https://forum.image.sc/tags/deeplabcut
+- How do I know which version of DeepLabCut is installed?
+
+open the terminal, activate your env (if used), type `ipython` then `import deeplabcut` then  `deeplabcut.__version__`
+
 
 - What computer hardware is required?
 
@@ -11,4 +14,6 @@ https://github.com/NVIDIA/nvidia-docker/wiki/Frequently-Asked-Questions#is-micro
 - Demo videos?: 
 
 https://www.youtube.com/channel/UC2HEbWpC_1v6i9RnDMy-dfA/featured?view_as=subscriber
+
+Please also see the **Troubleshooting Tips** page, and check out the forum: https://forum.image.sc/tags/deeplabcut
 
