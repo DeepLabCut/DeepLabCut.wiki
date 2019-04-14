@@ -64,13 +64,17 @@ The path must be a string that is passed for videos and for the working director
 This is an error more common in Windows, but some docker containers might not have privileges for this (it can be user specific). They should be under 'init_weights' (see path in the pose_cfg.yaml file).
 For Windows, **also please install GITBASH** https://gitforwindows.org/ and OPEN ``cmd`` by right-clicking "run as ADIM"
 
-see more here: https://github.com/MMathisLab/Docker4DeepLabCut2.0#using-the-docker-for-training-and-video-analysis
+You can "cd" in the terminal to the package location! 
 
-You can "cd" in the terminal to this location! i.e. copy and paste this in: "cd usr/local/lib/python3.6/dist-packages/deeplabcut/pose_estimation_tensorflow/models/pretrained/ "
+* i.e. in linux copy and paste this in: `cd usr/local/lib/python3.6/dist-packages/deeplabcut/pose_estimation_tensorflow/models/pretrained/` 
+
+* in Windows: `cd C:\Users\YourComputerName\Anaconda3\envs\DLC\Lib\site-packages\deeplabcut\pose_estimation_tensorflow\models\pretrained`
 
 And if you type "ls" to see the list of files, you should see the resnet: resnet_v1_50.ckpt
 
-If it is not there, **run "sudo download.sh" then change the permissions: "sudo chown yourusername:yourusername resnet_v1_50.ckpt"**
+If it is not there, **run `sudo download.sh` then change the permissions: `sudo chown yourusername:yourusername resnet_v1_50.ckpt`**
+
+See more tips here: https://github.com/MMathisLab/Docker4DeepLabCut2.0#using-the-docker-for-training-and-video-analysis
 
 Troubleshooting (2):
 if it appears the training does not start (i.e. "Starting training..." does not print immediately), then you have another session running on your GPU. Go check "nvidia-smi" and look at the process names. You can only have 1 per GPU!)
