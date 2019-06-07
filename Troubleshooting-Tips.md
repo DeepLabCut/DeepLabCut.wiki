@@ -86,9 +86,13 @@ if it appears the training does not start (i.e. "Starting training..." does not 
 
 **Video Analysis:**
 
-**The videos are analyzed.** but there are videos that were not analyze... When using deeplabcut.analyze_videos make sure DeepLabCut looks for the right type of videos in the directory you passed. Perhaps change the videotype accordingly. For instance, use: ``videotype=`.mp4'``. By default it looks for videos that end with ".avi". 
+**The videos are analyzed.** but there are videos that were not analyzed!... When using deeplabcut.analyze_videos make sure DeepLabCut looks for the right type of videos in the directory you passed. Perhaps change the videotype accordingly. For instance, use: ``videotype=`.mp4'``. By default it looks for videos that end with ".avi". 
 
+This also happens if you do not put the video in [ ], i.e. this is incorrect:
+deeplabcut.analyze_videos(config_path, '/yourvideofolder') 
 
+This is correct: 
+deeplabcut.analyze_videos(config_path,[ '/yourvideofolder']) 
 
 **SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape**
 
