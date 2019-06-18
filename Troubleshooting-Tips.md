@@ -67,7 +67,7 @@ For Windows, **also please install GITBASH** https://gitforwindows.org/ and OPEN
 
 You can "cd" in the terminal to the package location! 
 
-* i.e. in linux copy and paste this in: `cd usr/local/lib/python3.6/dist-packages/deeplabcut/pose_estimation_tensorflow/models/pretrained/` 
+* i.e. in linux copy and paste this in: `cd /usr/local/lib/python3.6/dist-packages/deeplabcut/pose_estimation_tensorflow/models/pretrained/` 
 
 * in Windows: `cd C:\Users\YourComputerName\Anaconda3\envs\DLC\Lib\site-packages\deeplabcut\pose_estimation_tensorflow\models\pretrained`
 
