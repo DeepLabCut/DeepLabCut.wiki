@@ -1,6 +1,6 @@
 **Welcome to the DeepLabCut wiki!**
 
-Here are some **Troubleshooting tips for DeepLabCut 2.0:** 
+Here are some **Troubleshooting tips for DeepLabCut 2.x+:** 
 You can **search within the whole repository** by using the search box in the top left corner! (just be sure to click: `in this repository`)
 
 TIPS: The Jupyter Notebooks provided are fully “run" so you can see expected outputs. They are also annotated with potential errors and considerations. Additionally, with testing of the Notebooks on Colaboratory (https://colab.research.google.com) the user can directly search for any error messages that arise, as typically they involve TensorFlow or other packages not managed by these authors. Please check the GitHub open/closed issues as well! 
