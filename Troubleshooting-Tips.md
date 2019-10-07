@@ -36,6 +36,8 @@ During labeling videos, **OSError: [WinError 6] The handle is invalid.**  This h
 
 **New! As of 2.0.5 MacOS is supported!** For previous versions, MacOS was not supported. See here: https://github.com/AlexEMG/DeepLabCut/issues/101#issuecomment-437628340, and here: https://github.com/AlexEMG/DeepLabCut/issues/141 
 
+**DeepLabCut 2.1 requires Shapely** Please use a new conda env if you are updating, and/or when you want to use an older environment, please also run ``conda install shapely`` plus ``pip install deeplabcut==2.1`` See issues #445 and #446
+
 
 **Launching Jupyter Notebooks:**
 ERROR:browser_gpu_channel_host_factory.cc(103)] Failed to launch GPU process.
