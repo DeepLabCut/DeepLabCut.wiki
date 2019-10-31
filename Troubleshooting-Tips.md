@@ -55,7 +55,7 @@ The path must be a string that is passed for videos and for the working director
 
 ``` `C:\\Users\\computername\\Videos\\reachingvideo1.avi' ``` (i.e. double backslashes \ \ between C: and Users)
 
-**UnboundLocalError: local variable 'cfg' referenced before assignment**. Extract frames, or any point where you set the config.yaml path, if it is improperly formatted, you will get this error. Solution: re-set your config_path with the correct formatting (see above).
+**UnboundLocalError: local variable 'cfg' referenced before assignment**. Extract frames, or any point where you set the config.yaml path, if it is improperly formatted, you will get this error. Solution: re-set your config_path with the correct formatting (see above). This error also occurs if you made a mistake in the config.yaml file formatting, i.e. body parts incorrectly formatted, etc! So check carefully.
 
 **Training the network (stopping training):**
 
