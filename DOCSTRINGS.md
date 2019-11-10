@@ -1,0 +1,305 @@
+### DOCSTRINGS of major functions. 
+
+
+**create_new_project**:
+```
+Signature: deeplabcut.create_new_project(project, experimenter, videos, working_directory=None, copy_videos=False, videotype='.avi')
+Docstring:
+Creates a new project directory, sub-directories and a basic configuration file. The configuration file is loaded with the default values. Change its parameters to your projects need.
+
+Parameters
+----------
+project : string
+    String containing the name of the project.
+
+experimenter : string
+    String containing the name of the experimenter.
+
+videos : list
+    A list of string containing the full paths of the videos to include in the project.
+    Attention: Can also be a directory, then all videos of videotype will be imported.
+
+working_directory : string, optional
+    The directory where the project will be created. The default is the ``current working directory``; if provided, it must be a string.
+
+copy_videos : bool, optional
+    If this is set to True, the videos are copied to the ``videos`` directory. If it is False, symlink of the videos are copied to the project/videos directory. The default is :
+
+```
+         
+**extract_frames:**
+```
+Signature: deeplabcut.extract_frames(config, mode='automatic', algo='kmeans', crop=False, userfeedback=True, cluster_step=1, cluster_resizewidth=30, cluster_color=False, opencv=True, slider_width=25)
+Docstring:
+Extracts frames from the videos in the config.yaml file. Only the videos in the config.yaml will be used to select the frames.
+
+Use the function ``add_new_video`` at any stage of the project to add new videos to the config file and extract their frames.
+
+The provided function either selects frames from the videos in a randomly and temporally uniformly distributed way (uniform), 
+
+by clustering based on visual appearance (k-means), or by manual selection. 
+
+Three important parameters for automatic extraction: numframes2pick, start and stop are set in the config file. 
+
+Please refer to the user guide for more details on methods and parameters https://www.biorxiv.org/content/biorxiv/early/2018/11/24/476531.full.pdf
+
+Parameters
+----------
+config : string
+    Full path of the config.yaml file as a string.
+    
+mode : string
+    String containing the mode of extraction. It must be either ``automatic`` or ``manual``.
+
+```
+
+**label_frames:**
+``` 
+Signature: deeplabcut.label_frames(config, multiple=False)
+Docstring:
+Manually label/annotate the extracted frames. Update the list of body parts you want to localize in the config.yaml file first.
+
+Parameter
+----------
+config : string
+    String containing the full path of the config file in the project.
+
+multiple: bool, optional
+    If this is set to True, a user can label multiple individuals.
+    The default is ``False``; if provided it must be either ``True`` or ``False``.
+
+Example
+--------
+To label multiple individuals
+>>> deeplabcut.label_frames('/analysis/project/reaching-task/config.yaml',multiple=True)
+--------
+```
+  
+**check_labels:**
+```
+Signature: deeplabcut.check_labels(config, Labels=['+', '.', 'x'], scale=1)
+Docstring:
+Double check if the labels were at correct locations and stored in a proper file format.
+
+This creates a new subdirectory for each video under the 'labeled-data' and all the frames are plotted with the labels.
+
+Make sure that these labels are fine.
+
+Parameter
+----------
+config : string
+    Full path of the config.yaml file as a string.
+
+Labels: List of at least 3 matplotlib markers. The first one will be used to indicate the human ground truth location (Default: +)
+
+scale : float, default =1
+    Change the relative size of the output images.
+
+Example
+--------
+for labeling the frames
+>>> deeplabcut.check_labels('/analysis/project/reaching-task/config.yaml')
+
+```
+   
+**create_training_dataset:**
+```
+Signature: deeplabcut.create_training_dataset(config, num_shuffles=1, Shuffles=None, windows2linux=False, userfeedback=False, trainIndexes=None, testIndexes=None, net_type=None, augmenter_type=None)
+Docstring:
+Creates a training dataset. Labels from all the extracted frames are merged into a single .h5 file.
+
+Only the videos included in the config file are used to create this dataset.
+
+
+[OPTIONAL] Use the function 'add_new_video' at any stage of the project to add more videos to the project.
+
+Parameter
+----------
+config : string
+    Full path of the config.yaml file as a string.
+
+num_shuffles : int, optional
+    Number of shuffles of training dataset to create, i.e. [1,2,3] for num_shuffles=3. Default is set to 1.
+
+Shuffles: list of shuffles.
+    Alternatively the user can also give a list of shuffles (integers!).
+
+windows2linux: bool.
+
+```
+
+or use **create_training_model_comparison:**
+```
+Signature: deeplabcut.create_training_model_comparison(config, trainindex=0, num_shuffles=1, net_types=['resnet_50'], augmenter_types=['default'], userfeedback=False, windows2linux=False)
+Docstring:
+Creates a training dataset with different networks and augmentation types (dataset_loader) so that the shuffles
+have same training and testing indices.
+
+Therefore, this function is useful for benchmarking the performance of different network and augmentation types on the same training/testdata.
+
+
+Parameter
+----------
+config : string
+    Full path of the config.yaml file as a string.
+
+trainindex: int, optional
+    Either (in case uniform = True) indexes which element of TrainingFraction in the config file should be used (note it is a list!).
+    Alternatively (uniform = False) indexes which folder is dropped, i.e. the first if trainindex=0, the second if trainindex =1, etc.
+
+num_shuffles : int, optional
+    Number of shuffles of training dataset to create, i.e. [1,2,3] for num_shuffles=3. Default is set to 1.
+
+net_types: list
+```
+
+**train_network:**
+```
+Signature: deeplabcut.train_network(config, shuffle=1, trainingsetindex=0, max_snapshots_to_keep=5, displayiters=None, saveiters=None, maxiters=None, allow_growth=False, gputouse=None, autotune=False, keepdeconvweights=True)
+Docstring:
+Trains the network with the labels in the training dataset.
+
+Parameter
+----------
+config : string
+    Full path of the config.yaml file as a string.
+
+shuffle: int, optional
+    Integer value specifying the shuffle index to select for training. Default is set to 1
+
+trainingsetindex: int, optional
+    Integer specifying which TrainingsetFraction to use. By default the first (note that TrainingFraction is a list in config.yaml).
+
+Additional parameters:
+
+max_snapshots_to_keep: int, or None. Sets how many snapshots are kept, i.e. states of the trained network. Every savinginteration many times
+    a snapshot is stored, however only the last max_snapshots_to_keep many are kept! If you change this to None, then all are kept.
+    See: https://github.com/AlexEMG/DeepLabCut/issues/8#issuecomment-387404835
+
+```
+
+**evaluate_network:**
+```
+Signature: deeplabcut.evaluate_network(config, Shuffles=[1], trainingsetindex=0, plotting=None, show_errors=True, comparisonbodyparts='all', gputouse=None, rescale=False)
+Docstring:
+Evaluates the network based on the saved models at different stages of the training network.
+
+The evaluation results are stored in the .h5 and .csv file under the subdirectory 'evaluation_results'.
+Change the snapshotindex parameter in the config file to 'all' in order to evaluate all the saved models.
+Parameters
+----------
+config : string
+    Full path of the config.yaml file as a string.
+
+Shuffles: list, optional
+    List of integers specifying the shuffle indices of the training dataset. The default is [1]
+
+trainingsetindex: int, optional
+    Integer specifying which TrainingsetFraction to use. By default the first (note that TrainingFraction is a list in config.yaml). This
+    variable can also be set to "all".
+
+plotting: bool, optional
+    Plots the predictions on the train and test images. The default is ``False``; if provided it must be either ``True`` or ``False``
+
+show_errors: bool, optional
+```
+
+**analyze_videos:**
+```
+Signature: deeplabcut.analyze_videos(config, videos, videotype='avi', shuffle=1, trainingsetindex=0, gputouse=None, save_as_csv=False, destfolder=None, batchsize=None, cropping=None, get_nframesfrommetadata=True, TFGPUinference=True, dynamic=(False, 0.5, 10))
+Docstring:
+   Makes prediction based on a trained network. The index of the trained network is specified by parameters in the config file (in particular the variable 'snapshotindex')
+
+   You can crop the video (before analysis), by changing 'cropping'=True and setting 'x1','x2','y1','y2' in the config file. The same cropping parameters will then be used for creating the video.
+
+   Output: The labels are stored as MultiIndex Pandas Array, which contains the name of the network, body part name, (x, y) label position 
+
+           in pixels, and the likelihood for each frame per body part. These arrays are stored in an efficient Hierarchical Data Format (HDF) 
+
+           in the same directory, where the video is stored. However, if the flag save_as_csv is set to True, the data can also be exported in 
+
+           comma-separated values format (.csv), which in turn can be imported in many programs, such as MATLAB, R, Prism, etc.
+
+   Parameters
+   ----------
+   config : string
+       Full path of the config.yaml file as a string.
+
+   videos : list
+```
+
+**filterpredictions:**
+```
+Signature: deeplabcut.filterpredictions(config, video, videotype='avi', shuffle=1, trainingsetindex=0, filtertype='median', windowlength=5, p_bound=0.001, ARdegree=3, MAdegree=1, alpha=0.01, save_as_csv=True, destfolder=None)
+Docstring:
+Fits frame-by-frame pose predictions with ARIMA model (filtertype='arima') or median filter (default).
+
+Parameter
+----------
+config : string
+    Full path of the config.yaml file as a string.
+
+video : string
+    Full path of the video to extract the frame from. Make sure that this video is already analyzed.
+
+shuffle : int, optional
+    The shufle index of training dataset. The extracted frames will be stored in the labeled-dataset for
+    the corresponding shuffle of training dataset. Default is set to 1
+
+trainingsetindex: int, optional
+    Integer specifying which TrainingsetFraction to use. By default the first (note that TrainingFraction is a list in config.yaml).
+
+filtertype: string
+    Select which filter, 'arima' or 'median' filter.
+```
+
+**plot_trajectories:**
+```
+Signature: deeplabcut.plot_trajectories(config, videos, videotype='.avi', shuffle=1, trainingsetindex=0, filtered=False, showfigures=False, destfolder=None)
+Docstring:
+   Plots the trajectories of various bodyparts across the video.
+
+   Parameters
+   ----------
+    config : string
+   Full path of the config.yaml file as a string.
+
+   videos : list
+       A list of strings containing the full paths to videos for analysis or a path to the directory, where all the videos with same extension are stored.
+
+   videotype: string, optional
+       Checks for the extension of the video in case the input to the video is a directory.
+Only videos with this extension are analyzed. The default is ``.avi``
+
+   shuffle: list, optional
+   List of integers specifying the shuffle indices of the training dataset. The default is [1]
+
+   trainingsetindex: int, optional
+   Integer specifying which TrainingsetFraction to use. By default the first (note that TrainingFraction is a list in config.yaml).
+
+```
+
+**create_labeled_video:**
+```
+Signature: deeplabcut.create_labeled_video(config, videos, videotype='avi', shuffle=1, trainingsetindex=0, filtered=False, save_frames=False, Frames2plot=None, delete=False, displayedbodyparts='all', codec='mp4v', outputframerate=None, destfolder=None, draw_skeleton=False, trailpoints=0, displaycropped=False)
+Docstring:
+    Labels the bodyparts in a video. Make sure the video is already analyzed by the function 'analyze_video'
+
+    Parameters
+    ----------
+    config : string
+        Full path of the config.yaml file as a string.
+
+    videos : list
+        A list of strings containing the full paths to videos for analysis or a path to the directory, where all the videos with same extension are stored.
+
+    videotype: string, optional
+        Checks for the extension of the video in case the input to the video is a directory.
+ Only videos with this extension are analyzed. The default is ``.avi``
+
+    shuffle : int, optional
+        Number of shuffles of training dataset. Default is set to 1.
+
+    trainingsetindex: int, optional
+        Integer specifying which TrainingsetFraction to use. By default the first (note that TrainingFraction is a list in config.yaml).
+```
