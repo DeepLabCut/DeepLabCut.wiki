@@ -469,6 +469,47 @@ trainingsetindex: int, optional
 
 filtertype: string
     Select which filter, 'arima' or 'median' filter.
+
+windowlength: int
+    For filtertype='median' filters the input array using a local window-size given by windowlength. The array will automatically be zero-padded.
+    https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.medfilt.html The windowlenght should be an odd number.
+
+p_bound: float between 0 and 1, optional
+    For filtertype 'arima' this parameter defines the likelihood below,
+    below which a body part will be consided as missing data for filtering purposes.
+
+ARdegree: int, optional
+    For filtertype 'arima' Autoregressive degree of Sarimax model degree.
+    see https://www.statsmodels.org/dev/generated/statsmodels.tsa.statespace.sarimax.SARIMAX.html
+
+MAdegree: int
+    For filtertype 'arima' Moving Avarage degree of Sarimax model degree.
+    See https://www.statsmodels.org/dev/generated/statsmodels.tsa.statespace.sarimax.SARIMAX.html
+
+alpha: float
+    Significance level for detecting outliers based on confidence interval of fitted SARIMAX model.
+
+save_as_csv: bool, optional
+    Saves the predictions in a .csv file. The default is ``False``; if provided it must be either ``True`` or ``False``
+
+destfolder: string, optional
+    Specifies the destination folder for analysis data (default is the path of the video). Note that for subsequent analysis this folder also needs to be passed.
+
+Example
+--------
+Arima model:
+deeplabcut.filterpredictions('C:\myproject\reaching-task\config.yaml',['C:\myproject\trailtracking-task\test.mp4'],shuffle=3,filterype='arima',ARdegree=5,MAdegree=2)
+
+Use median filter over 10bins:
+deeplabcut.filterpredictions('C:\myproject\reaching-task\config.yaml',['C:\myproject\trailtracking-task\test.mp4'],shuffle=3,windowlength=10)
+
+One can then use the filtered rather than the frame-by-frame predictions by calling:
+
+deeplabcut.plot_trajectories('C:\myproject\reaching-task\config.yaml',['C:\myproject\trailtracking-task\test.mp4'],shuffle=3,filtered=True)
+
+deeplabcut.create_labeled_video('C:\myproject\reaching-task\config.yaml',['C:\myproject\trailtracking-task\test.mp4'],shuffle=3,filtered=True)
+--------
+
 ```
 
 #### **plot_trajectories:**
