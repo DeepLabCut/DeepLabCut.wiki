@@ -50,7 +50,58 @@ config : string
     
 mode : string
     String containing the mode of extraction. It must be either ``automatic`` or ``manual``.
+    
+algo : string 
+    String specifying the algorithm to use for selecting the frames. Currently, deeplabcut supports either ``kmeans`` or ``uniform`` based selection. This flag is
+    only required for ``automatic`` mode and the default is ``uniform``. For uniform, frames are picked in temporally uniform way, kmeans performs clustering on downsampled frames (see user guide for details).
+    Note: color information is discarded for kmeans, thus e.g. for camouflaged octopus clustering one might want to change this. 
+    
+crop : bool, optional
+    If this is set to True, a user interface pops up with a frame to select the cropping parameters. Use the left click to draw a cropping area and hit the button set cropping parameters to save the cropping parameters for a video.
+    The default is ``False``; if provided it must be either ``True`` or ``False``.
+        
+userfeedback: bool, optional
+    If this is set to false during automatic mode then frames for all videos are extracted. The user can set this to true, which will result in a dialog,
+    where the user is asked for each video if (additional/any) frames from this video should be extracted. Use this, e.g. if you have already labeled
+    some folders and want to extract data for new videos. 
 
+cluster_resizewidth: number, default: 30
+    For k-means one can change the width to which the images are downsampled (aspect ratio is fixed).
+
+cluster_step: number, default: 1
+    By default each frame is used for clustering, but for long videos one could only use every nth frame (set by: cluster_step). This saves memory before clustering can start, however, 
+    reading the individual frames takes longer due to the skipping.
+
+cluster_color: bool, default: False
+    If false then each downsampled image is treated as a grayscale vector (discarding color information). If true, then the color channels are considered. This increases 
+    the computational complexity. 
+
+opencv: bool, default: True
+    Uses openCV for loading & extractiong (otherwise moviepy (legacy))
+    
+slider_width: number, default: 25
+    Width of the video frames slider, in percent of window
+    
+Examples
+--------
+for selecting frames automatically with 'kmeans' and want to crop the frames.
+>>> deeplabcut.extract_frames('/analysis/project/reaching-task/config.yaml','automatic','kmeans',True)
+--------
+for selecting frames automatically with 'kmeans' and considering the color information.
+>>> deeplabcut.extract_frames('/analysis/project/reaching-task/config.yaml','automatic','kmeans',cluster_color=True)
+--------
+for selecting frames automatically with 'uniform' and want to crop the frames.
+>>> deeplabcut.extract_frames('/analysis/project/reaching-task/config.yaml','automatic',crop=True)
+--------
+for selecting frames manually,
+>>> deeplabcut.extract_frames('/analysis/project/reaching-task/config.yaml','manual')
+--------
+for selecting frames manually, with a 60% wide frames slider
+>>> deeplabcut.extract_frames('/analysis/project/reaching-task/config.yaml','manual', slider_width=60)
+
+While selecting the frames manually, you do not need to specify the ``crop`` parameter in the command. Rather, you will get a prompt in the graphic user interface to choose 
+if you need to crop or not.
+--------
 ```
 
 **label_frames:**
@@ -225,7 +276,70 @@ Docstring:
    config : string
        Full path of the config.yaml file as a string.
 
-   videos : list
+  videos : list
+       A list of strings containing the full paths to videos for analysis or a path to the directory, where all the videos with same extension are stored.
+
+   videotype: string, optional
+       Checks for the extension of the video in case the input to the video is a directory.
+Only videos with this extension are analyzed. The default is ``.avi``
+
+   shuffle: int, optional
+       An integer specifying the shuffle index of the training dataset used for training the network. The default is 1.
+
+   trainingsetindex: int, optional
+       Integer specifying which TrainingsetFraction to use. By default the first (note that TrainingFraction is a list in config.yaml).
+
+   gputouse: int, optional. Natural number indicating the number of your GPU (see number in nvidia-smi). If you do not have a GPU put None.
+   See: https://nvidia.custhelp.com/app/answers/detail/a_id/3751/~/useful-nvidia-smi-queries
+
+   save_as_csv: bool, optional
+       Saves the predictions in a .csv file. The default is ``False``; if provided it must be either ``True`` or ``False``
+
+   destfolder: string, optional
+       Specifies the destination folder for analysis data (default is the path of the video). Note that for subsequent analysis this
+       folder also needs to be passed.
+
+   batchsize: int, default from pose_cfg.yaml
+       Change batch size for inference; if given overwrites value in pose_cfg.yaml
+
+   TFGPUinference: bool, default: True
+       Perform inference on GPU with Tensorflow code. Introduced in "Pretraining boosts out-of-domain robustness for pose estimation" by
+       Alexander Mathis, Mert Yüksekgönül, Byron Rogers, Matthias Bethge, Mackenzie W. Mathis Source: https://arxiv.org/abs/1909.11229
+
+   dynamic: triple containing (state,detectiontreshold,margin)
+       If the state is true, then dynamic cropping will be performed. That means that if an object is detected (i.e. any body part > detectiontreshold),
+       then object boundaries are computed according to the smallest/largest x position and smallest/largest y position of all body parts. This  window is
+       expanded by the margin and from then on only the posture within this crop is analyzed (until the object is lost, i.e. <detectiontreshold). The
+       current position is utilized for updating the crop window for the next frame (this is why the margin is important and should be set large
+       enough given the movement of the animal).
+
+   Examples
+   --------
+
+   Windows example for analyzing 1 video
+   >>> deeplabcut.analyze_videos('C:\myproject\reaching-task\config.yaml',['C:\yourusername\rig-95\Videos\reachingvideo1.avi'])
+   --------
+
+   If you want to analyze only 1 video
+   >>> deeplabcut.analyze_videos('/analysis/project/reaching-task/config.yaml',['/analysis/project/videos/reachingvideo1.avi'])
+   --------
+
+   If you want to analyze all videos of type avi in a folder:
+   >>> deeplabcut.analyze_videos('/analysis/project/reaching-task/config.yaml',['/analysis/project/videos'],videotype='.avi')
+   --------
+
+   If you want to analyze multiple videos
+   >>> deeplabcut.analyze_videos('/analysis/project/reaching-task/config.yaml',['/analysis/project/videos/reachingvideo1.avi','/analysis/project/videos/reachingvideo2.avi'])
+   --------
+
+   If you want to analyze multiple videos with shuffle = 2
+   >>> deeplabcut.analyze_videos('/analysis/project/reaching-task/config.yaml',['/analysis/project/videos/reachingvideo1.avi','/analysis/project/videos/reachingvideo2.avi'], shuffle=2)
+
+   --------
+   If you want to analyze multiple videos with shuffle = 2 and save results as an additional csv file too
+   >>> deeplabcut.analyze_videos('/analysis/project/reaching-task/config.yaml',['/analysis/project/videos/reachingvideo1.avi','/analysis/project/videos/reachingvideo2.avi'], shuffle=2,save_as_csv=True)
+   --------
+
 ```
 
 **filterpredictions:**
@@ -285,7 +399,7 @@ Signature: deeplabcut.create_labeled_video(config, videos, videotype='avi', shuf
 Docstring:
     Labels the bodyparts in a video. Make sure the video is already analyzed by the function 'analyze_video'
 
-    Parameters
+Parameters
     ----------
     config : string
         Full path of the config.yaml file as a string.
@@ -302,4 +416,66 @@ Docstring:
 
     trainingsetindex: int, optional
         Integer specifying which TrainingsetFraction to use. By default the first (note that TrainingFraction is a list in config.yaml).
+
+    filtered: bool, default false
+        Boolean variable indicating if filtered output should be plotted rather than frame-by-frame predictions. Filtered version can be calculated with deeplabcut.filterpredictions
+
+    videotype: string, optional
+        Checks for the extension of the video in case the input is a directory.
+Only videos with this extension are analyzed. The default is ``.avi``
+
+save_frames: bool
+        If true creates each frame individual and then combines into a video. This variant is relatively slow as
+        it stores all individual frames. However, it uses matplotlib to create the frames and is therefore much more flexible (one can set transparency of markers, crop, and easily customize).
+
+    Frames2plot: List of indices
+        If not None & save_frames=True then the frames corresponding to the index will be plotted. For example, Frames2plot=[0,11] will plot the first and the 12th frame.
+
+    delete: bool
+        If true then the individual frames created during the video generation will be deleted.
+
+    displayedbodyparts: list of strings, optional
+        This select the body parts that are plotted in the video. Either ``all``, then all body parts
+        from config.yaml are used orr a list of strings that are a subset of the full list.
+        E.g. ['hand','Joystick'] for the demo Reaching-Mackenzie-2018-08-30/config.yaml to select only these two body parts.
+
+    codec: codec for labeled video. Options see http://www.fourcc.org/codecs.php [depends on your ffmpeg installation.]
+
+    outputframerate: positive number, output frame rate for labeled video (only available for the mode with saving frames.) By default: None, which results in the original video rate.
+
+    destfolder: string, optional
+        Specifies the destination folder that was used for storing analysis data (default is the path of the video).
+
+    draw_skeleton: bool
+        If ``True`` adds a line connecting the body parts making a skeleton on on each frame. The body parts to be connected and the color of these connecting lines are specified in the config file. By default: ``False``
+
+    trailpoints: int
+        Number of revious frames whose body parts are plotted in a frame (for displaying history). Default is set to 0.
+
+    displaycropped: bool, optional
+        Specifies whether only cropped frame is displayed (with labels analyzed therein), or the original frame with the labels analyzed in the cropped subset.
+
+    Examples
+    --------
+    If you want to create the labeled video for only 1 video
+    >>> deeplabcut.create_labeled_video('/analysis/project/reaching-task/config.yaml',['/analysis/project/videos/reachingvideo1.avi'])
+    --------
+
+    If you want to create the labeled video for only 1 video and store the individual frames
+    >>> deeplabcut.create_labeled_video('/analysis/project/reaching-task/config.yaml',['/analysis/project/videos/reachingvideo1.avi'],save_frames=True)
+    --------
+
+    If you want to create the labeled video for multiple videos
+    >>> deeplabcut.create_labeled_video('/analysis/project/reaching-task/config.yaml',['/analysis/project/videos/reachingvideo1.avi','/analysis/project/videos/reachingvideo2.avi'])
+    --------
+
+    If you want to create the labeled video for all the videos (as .avi extension) in a directory.
+    >>> deeplabcut.create_labeled_video('/analysis/project/reaching-task/config.yaml',['/analysis/project/videos/'])
+
+    --------
+    If you want to create the labeled video for all the videos (as .mp4 extension) in a directory.
+    >>> deeplabcut.create_labeled_video('/analysis/project/reaching-task/config.yaml',['/analysis/project/videos/'],videotype='mp4')
+
+    --------
+
 ```
