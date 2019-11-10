@@ -1,7 +1,7 @@
 ### DOCSTRINGS of major functions. 
 
 
-**create_new_project**:
+#### **create_new_project**:
 ```
 Signature: deeplabcut.create_new_project(project, experimenter, videos, working_directory=None, copy_videos=False, videotype='.avi')
 Docstring:
@@ -23,11 +23,23 @@ working_directory : string, optional
     The directory where the project will be created. The default is the ``current working directory``; if provided, it must be a string.
 
 copy_videos : bool, optional
-    If this is set to True, the videos are copied to the ``videos`` directory. If it is False, symlink of the videos are copied to the project/videos directory. The default is :
+    If this is set to True, the videos are copied to the ``videos`` directory. If it is False,symlink of the videos are copied to the project/videos directory. The default is ``False``; if provided it must be either
+    ``True`` or ``False``.
 
+Example
+--------
+Linux/MacOs
+>>> deeplabcut.create_new_project('reaching-task','Linus',['/data/videos/mouse1.avi','/data/videos/mouse2.avi','/data/videos/mouse3.avi'],'/analysis/project/')
+>>> deeplabcut.create_new_project('reaching-task','Linus',['/data/videos'],videotype='.mp4')
+
+Windows:
+>>> deeplabcut.create_new_project('reaching-task','Bill',[r'C:\yourusername
+ig-95\Videos
+eachingvideo1.avi'], copy_videos=True)
+Users must format paths with either:  r'C:\ OR 'C:\ <- i.e. a double backslash \ \ )
 ```
          
-**extract_frames:**
+#### **extract_frames:**
 ```
 Signature: deeplabcut.extract_frames(config, mode='automatic', algo='kmeans', crop=False, userfeedback=True, cluster_step=1, cluster_resizewidth=30, cluster_color=False, opencv=True, slider_width=25)
 Docstring:
@@ -104,7 +116,7 @@ if you need to crop or not.
 --------
 ```
 
-**label_frames:**
+#### **label_frames:**
 ``` 
 Signature: deeplabcut.label_frames(config, multiple=False)
 Docstring:
@@ -126,7 +138,7 @@ To label multiple individuals
 --------
 ```
   
-**check_labels:**
+#### **check_labels:**
 ```
 Signature: deeplabcut.check_labels(config, Labels=['+', '.', 'x'], scale=1)
 Docstring:
@@ -150,10 +162,10 @@ Example
 --------
 for labeling the frames
 >>> deeplabcut.check_labels('/analysis/project/reaching-task/config.yaml')
-
+--------
 ```
    
-**create_training_dataset:**
+#### **create_training_dataset:**
 ```
 Signature: deeplabcut.create_training_dataset(config, num_shuffles=1, Shuffles=None, windows2linux=False, userfeedback=False, trainIndexes=None, testIndexes=None, net_type=None, augmenter_type=None)
 Docstring:
@@ -176,10 +188,28 @@ Shuffles: list of shuffles.
     Alternatively the user can also give a list of shuffles (integers!).
 
 windows2linux: bool.
+    The annotation files contain path formated according to your operating system. If you label on windows
+    but train & evaluate on a unix system (e.g. ubunt, colab, Mac) set this variable to True to convert the paths.
 
+userfeedback: bool, optional
+    If this is set to false, then all requested train/test splits are created (no matter if they already exist). If you
+    want to assure that previous splits etc. are not overwritten, then set this to True and you will be asked for each split.
+
+net_type: string
+    Type of networks. Currently resnet_50, resnet_101, resnet_152, mobilenet_v2_1.0,mobilenet_v2_0.75, mobilenet_v2_0.5, and mobilenet_v2_0.35 are supported.
+
+augmenter_type: string
+    Type of augmenter. Currently default, imgaug, tensorpack, and deterministic are supported.
+
+Example
+--------
+>>> deeplabcut.create_training_dataset('/analysis/project/reaching-task/config.yaml',num_shuffles=1)
+Windows:
+>>> deeplabcut.create_training_dataset('C:\Users\Ulf\looming-task\config.yaml',Shuffles=[3,17,5])
+--------
 ```
 
-or use **create_training_model_comparison:**
+#### or use **create_training_model_comparison:**
 ```
 Signature: deeplabcut.create_training_model_comparison(config, trainindex=0, num_shuffles=1, net_types=['resnet_50'], augmenter_types=['default'], userfeedback=False, windows2linux=False)
 Docstring:
@@ -202,9 +232,30 @@ num_shuffles : int, optional
     Number of shuffles of training dataset to create, i.e. [1,2,3] for num_shuffles=3. Default is set to 1.
 
 net_types: list
+    Type of networks. Currently resnet_50, resnet_101, resnet_152, mobilenet_v2_1.0,mobilenet_v2_0.75, mobilenet_v2_0.5, and mobilenet_v2_0.35 are supported.
+
+augmenter_types: list
+    Type of augmenters. Currently "default", "imgaug", "tensorpack", and "deterministic" are supported.
+
+userfeedback: bool, optional
+    If this is set to false, then all requested train/test splits are created (no matter if they already exist). If you
+    want to assure that previous splits etc. are not overwritten, then set this to True and you will be asked for each split.
+
+windows2linux: bool.
+    The annotation files contain path formated according to your operating system. If you label on windows
+    but train & evaluate on a unix system (e.g. ubunt, colab, Mac) set this variable to True to convert the paths.
+
+Example
+--------
+>>> deeplabcut.create_training_model_comparison('/analysis/project/reaching-task/config.yaml',num_shuffles=1,net_types=['resnet_50','resnet_152'],augmenter_types=['tensorpack','deterministic'])
+
+Windows:
+>>> deeplabcut.create_training_model_comparison('C:\Users\Ulf\looming-task\config.yaml',num_shuffles=1,net_types=['resnet_50','resnet_152'],augmenter_types=['tensorpack','deterministic'])
+
+--------
 ```
 
-**train_network:**
+#### **train_network:**
 ```
 Signature: deeplabcut.train_network(config, shuffle=1, trainingsetindex=0, max_snapshots_to_keep=5, displayiters=None, saveiters=None, maxiters=None, allow_growth=False, gputouse=None, autotune=False, keepdeconvweights=True)
 Docstring:
@@ -227,9 +278,40 @@ max_snapshots_to_keep: int, or None. Sets how many snapshots are kept, i.e. stat
     a snapshot is stored, however only the last max_snapshots_to_keep many are kept! If you change this to None, then all are kept.
     See: https://github.com/AlexEMG/DeepLabCut/issues/8#issuecomment-387404835
 
+displayiters: this variable is actually set in pose_config.yaml. However, you can overwrite it with this hack. Don't use this regularly, just if you are too lazy to dig out
+    the pose_config.yaml file for the corresponding project. If None, the value from there is used, otherwise it is overwritten! Default: None
+
+saveiters: this variable is actually set in pose_config.yaml. However, you can overwrite it with this hack. Don't use this regularly, just if you are too lazy to dig out
+    the pose_config.yaml file for the corresponding project. If None, the value from there is used, otherwise it is overwritten! Default: None
+
+maxiters: this variable is actually set in pose_config.yaml. However, you can overwrite it with this hack. Don't use this regularly, just if you are too lazy to dig out
+    the pose_config.yaml file for the corresponding project. If None, the value from there is used, otherwise it is overwritten! Default: None
+
+allow_groth: bool, default false.
+    For some smaller GPUs the memory issues happen. If true, the memory allocator does not pre-allocate the entire specified
+    GPU memory region, instead starting small and growing as needed. See issue: https://forum.image.sc/t/how-to-stop-running-out-of-vram/30551/2
+
+gputouse: int, optional. Natural number indicating the number of your GPU (see number in nvidia-smi). If you do not have a GPU put None.
+    See: https://nvidia.custhelp.com/app/answers/detail/a_id/3751/~/useful-nvidia-smi-queries
+
+autotune: property of TensorFlow, somehow faster if 'false' (as Eldar found out, see https://github.com/tensorflow/tensorflow/issues/13317). Default: False
+
+keepdeconvweights: bool, default: true
+    Also restores the weights of the deconvolution layers (and the backbone) when training from a snapshot. Note that if you change the number of bodyparts, you need to
+    set this to false for re-training.
+
+Example
+--------
+for training the network for first shuffle of the training dataset.
+>>> deeplabcut.train_network('/analysis/project/reaching-task/config.yaml')
+--------
+
+for training the network for second shuffle of the training dataset.
+>>> deeplabcut.train_network('/analysis/project/reaching-task/config.yaml',shuffle=2,keepdeconvweights=True)
+--------
 ```
 
-**evaluate_network:**
+#### **evaluate_network:**
 ```
 Signature: deeplabcut.evaluate_network(config, Shuffles=[1], trainingsetindex=0, plotting=None, show_errors=True, comparisonbodyparts='all', gputouse=None, rescale=False)
 Docstring:
@@ -253,9 +335,31 @@ plotting: bool, optional
     Plots the predictions on the train and test images. The default is ``False``; if provided it must be either ``True`` or ``False``
 
 show_errors: bool, optional
+    Display train and test errors. The default is `True``
+
+comparisonbodyparts: list of bodyparts, Default is "all".
+    The average error will be computed for those body parts only (Has to be a subset of the body parts).
+
+gputouse: int, optional. Natural number indicating the number of your GPU (see number in nvidia-smi). If you do not have a GPU put None.
+    See: https://nvidia.custhelp.com/app/answers/detail/a_id/3751/~/useful-nvidia-smi-queries
+
+rescale: bool, default False
+    Evaluate the model at the 'global_scale' variable (as set in the test/pose_config.yaml file for a particular project). I.e. every
+    image will be resized according to that scale and prediction will be compared to the resized ground truth. The error will be reported
+    in pixels at rescaled to the *original* size. I.e. For a [200,200] pixel image evaluated at global_scale=.5, the predictions are calculated
+    on [100,100] pixel images, compared to 1/2*ground truth and this error is then multiplied by 2!. The evaluation images are also shown for the
+    original size!
+
+Examples
+--------
+If you do not want to plot
+>>> deeplabcut.evaluate_network('/analysis/project/reaching-task/config.yaml', Shuffles=[1])
+--------
+If you want to plot
+>>> deeplabcut.evaluate_network('/analysis/project/reaching-task/config.yaml',Shuffles=[1],True)
 ```
 
-**analyze_videos:**
+#### **analyze_videos:**
 ```
 Signature: deeplabcut.analyze_videos(config, videos, videotype='avi', shuffle=1, trainingsetindex=0, gputouse=None, save_as_csv=False, destfolder=None, batchsize=None, cropping=None, get_nframesfrommetadata=True, TFGPUinference=True, dynamic=(False, 0.5, 10))
 Docstring:
@@ -342,7 +446,7 @@ Only videos with this extension are analyzed. The default is ``.avi``
 
 ```
 
-**filterpredictions:**
+#### **filterpredictions:**
 ```
 Signature: deeplabcut.filterpredictions(config, video, videotype='avi', shuffle=1, trainingsetindex=0, filtertype='median', windowlength=5, p_bound=0.001, ARdegree=3, MAdegree=1, alpha=0.01, save_as_csv=True, destfolder=None)
 Docstring:
@@ -367,7 +471,7 @@ filtertype: string
     Select which filter, 'arima' or 'median' filter.
 ```
 
-**plot_trajectories:**
+#### **plot_trajectories:**
 ```
 Signature: deeplabcut.plot_trajectories(config, videos, videotype='.avi', shuffle=1, trainingsetindex=0, filtered=False, showfigures=False, destfolder=None)
 Docstring:
@@ -393,7 +497,7 @@ Only videos with this extension are analyzed. The default is ``.avi``
 
 ```
 
-**create_labeled_video:**
+#### **create_labeled_video:**
 ```
 Signature: deeplabcut.create_labeled_video(config, videos, videotype='avi', shuffle=1, trainingsetindex=0, filtered=False, save_frames=False, Frames2plot=None, delete=False, displayedbodyparts='all', codec='mp4v', outputframerate=None, destfolder=None, draw_skeleton=False, trailpoints=0, displaycropped=False)
 Docstring:
