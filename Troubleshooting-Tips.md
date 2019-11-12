@@ -57,6 +57,11 @@ The path must be a string that is passed for videos and for the working director
 
 **UnboundLocalError: local variable 'cfg' referenced before assignment**. Extract frames, or any point where you set the config.yaml path, if it is improperly formatted, you will get this error. Solution: re-set your config_path with the correct formatting (see above). This error also occurs if you made a mistake in the config.yaml file formatting, i.e. body parts incorrectly formatted, etc! So check carefully.
 
+**Extracting Frames/creating videos: OpenCV issue** 
+
+OpenCV and moviepy both have issues using logitech webcams, see post: https://github.com/AlexEMG/DeepLabCut/pull/476#issuecomment-551788921. It may appear to work fine, but you may have issues creating labeled videos with these types of videos as it does not detect the FPS correctly! 
+
+
 **Training the network (stopping training):**
 
 **KeyboardInterrupt.** Stopping training causes (seemingly many) error messages. These are normal, as you've interrupted the process by hitting CTRL+C or it reached the end point (default 1.03 M iterations)
