@@ -1,17 +1,18 @@
 ## Using data labeled elsewhere
 
-Some users may have data in other formats, yet want to use the DLC pipeline. Here, you need to place your data into our common format. Simply, you can format your data in an excel sheet (.csv file) or pandas array (.h5 file).
+Some users may have annotation data in different formats, yet want to use the DLC pipeline. In this case, you need to convert the data to our format. Simply, you can format your data in an excel sheet (.csv file) or pandas array (.h5 file).
 
-Here is a guide to do this. 
+Here is a guide to do this via the ".csv" route: (the pandas array route is identical, just format the pandas array in the same way). 
 
 **Step 1**: create a project as describe in the user guide: https://github.com/AlexEMG/DeepLabCut/blob/master/docs/UseOverviewGuide.md#create-a-new-project
 
-**Step 2**: edit the ``config.yaml`` file to include your body part names, please take care that spelling, spacing, and capitalization must be IDENTICAL to your labeled data body part names. 
+**Step 2**: edit the ``config.yaml`` file to include the body part names, please take care that spelling, spacing, and capitalization are IDENTICAL to the "labeled data body part names". 
 
-**Step 3**: Please download the excel formated sheet (.csv) from our [demo project](https://github.com/AlexEMG/DeepLabCut/tree/master/examples/Reaching-Mackenzie-2018-08-30/labeled-data/reachingvideo1)
+**Step 3**: Please inspect the excel formated sheet (.csv) from our [demo project](https://github.com/AlexEMG/DeepLabCut/tree/master/examples/Reaching-Mackenzie-2018-08-30/labeled-data/reachingvideo1)
 - i.e. this file: https://github.com/AlexEMG/DeepLabCut/blob/master/examples/Reaching-Mackenzie-2018-08-30/labeled-data/reachingvideo1/CollectedData_Mackenzie.csv
 
-**Step 4**: Edit the .csv file such that the X, Y pixel coordinates and the body part names match fully to the config.yaml file list! 
+**Step 4**: Edit the .csv file such that it contains the X, Y pixel coordinates, the body part names, the scorer name as well as the relative path to the image: e.g. /labeled-data/somefolder/img17.jpg 
+Then make sure the scorer name, and body parts are the same in the config.yaml file. Also add for each folder a video to the video_list.  
 
 **Step 5**: When you are done, run ``deeplabcut.convertcsv2h5('path_to_config.yaml', scorer= 'experimenter')``
 
