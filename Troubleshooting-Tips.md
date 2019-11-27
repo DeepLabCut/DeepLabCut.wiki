@@ -38,6 +38,8 @@ During labeling videos, **OSError: [WinError 6] The handle is invalid.**  This h
 
 **DeepLabCut 2.1 requires Shapely** Please use a new conda env if you are updating, and/or when you want to use an older environment, please also run ``conda install shapely`` plus ``pip install deeplabcut==2.1`` See issues #445 and #446
 
+**Launch the Project Manager GUI**
+you can now (as of 2.1.4) launch the GUI by running: `python -m deeplabcut`. If you get the response that the GUI cannot be loaded in light mode, simply first run `export DLClight=False` then try `python -m deeplabcut` again.
 
 **Launching Jupyter Notebooks:**
 ERROR:browser_gpu_channel_host_factory.cc(103)] Failed to launch GPU process.
