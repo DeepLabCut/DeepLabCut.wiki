@@ -624,3 +624,103 @@ save_frames: bool
     --------
 
 ```
+#### **extract outlier frames:**
+```
+Signature: deeplabcut.extract_outlier_frames(config, videos, videotype='avi', shuffle=1, trainingsetindex=0, outlieralgorithm='jump', 
+comparisonbodyparts='all', epsilon=20, p_bound=0.01, ARdegree=3, MAdegree=1, alpha=0.01, extractionalgorithm='kmeans', automatic=False
+, cluster_resizewidth=30, cluster_color=False, opencv=True, savelabeled=True, destfolder=None)
+Docstring:
+   Extracts the outlier frames in case, the predictions are not correct for a certain video from the cropped video running from
+   start to stop as defined in config.yaml.
+
+   Another crucial parameter in config.yaml is how many frames to extract 'numframes2extract'.
+
+   Parameter
+   ----------
+   config : string
+       Full path of the config.yaml file as a string.
+
+   videos : list
+       A list of strings containing the full paths to videos for analysis or a path to the directory, where all the videos with same e
+xtension are stored.
+
+   videotype: string, optional
+       Checks for the extension of the video in case the input to the video is a directory.
+Only videos with this extension are analyzed. The default is ``.avi``
+
+   shuffle : int, optional
+       The shufle index of training dataset. The extracted frames will be stored in the labeled-dataset for
+       the corresponding shuffle of training dataset. Default is set to 1
+
+   trainingsetindex: int, optional
+       Integer specifying which TrainingsetFraction to use. By default the first (note that TrainingFraction is a list in config.yaml)
+.
+
+   outlieralgorithm: 'fitting', 'jump', 'uncertain', or 'manual'
+       String specifying the algorithm used to detect the outliers. Currently, deeplabcut supports three methods + a manual GUI option. 'Fitting'
+       fits a Auto Regressive Integrated Moving Average model to the data and computes the distance to the estimated data. Larger distances than
+       epsilon are then potentially identified as outliers. The methods 'jump' identifies larger jumps than 'epsilon' in any body part; and 'uncertain'
+       looks for frames with confidence below p_bound. The default is set to ``jump``.
+
+   comparisonbodyparts: list of strings, optional
+       This select the body parts for which the comparisons with the outliers are carried out. Either ``all``, then all body parts
+       from config.yaml are used orr a list of strings that are a subset of the full list.
+       E.g. ['hand','Joystick'] for the demo Reaching-Mackenzie-2018-08-30/config.yaml to select only these two body parts.
+
+   p_bound: float between 0 and 1, optional
+       For outlieralgorithm 'uncertain' this parameter defines the likelihood below, below which a body part will be flagged as a putative outlier.
+
+   epsilon; float,optional
+       Meaning depends on outlieralgoritm. The default is set to 20 pixels.
+       For outlieralgorithm 'fitting': Float bound according to which frames are picked when the (average) body part estimate deviates from model fit
+       For outlieralgorithm 'jump': Float bound specifying the distance by which body points jump from one frame to next (Euclidean distance)
+ARdegree: int, optional
+       For outlieralgorithm 'fitting': Autoregressive degree of ARIMA model degree. (Note we use SARIMAX without exogeneous and seasonal part)
+       see https://www.statsmodels.org/dev/generated/statsmodels.tsa.statespace.sarimax.SARIMAX.html
+
+   MAdegree: int
+       For outlieralgorithm 'fitting': MovingAvarage degree of ARIMA model degree. (Note we use SARIMAX without exogeneous and seasonal part)
+       See https://www.statsmodels.org/dev/generated/statsmodels.tsa.statespace.sarimax.SARIMAX.html
+
+   alpha: float
+       Significance level for detecting outliers based on confidence interval of fitted ARIMA model. Only the distance is used however.
+
+   extractionalgorithm : string, optional
+       String specifying the algorithm to use for selecting the frames from the identified putatative outlier frames. Currently, deeplabcut
+       supports either ``kmeans`` or ``uniform`` based selection (same logic as for extract_frames).
+       The default is set to``uniform``, if provided it must be either ``uniform`` or ``kmeans``.
+
+   automatic : bool, optional
+       Set it to True, if you want to extract outliers without being asked for user feedback.
+
+   cluster_resizewidth: number, default: 30
+       For k-means one can change the width to which the images are downsampled (aspect ratio is fixed).
+
+   cluster_color: bool, default: False
+       If false then each downsampled image is treated as a grayscale vector (discarding color information). If true, then the color channels are considered. This increases
+       the computational complexity.
+
+   opencv: bool, default: True
+       Uses openCV for loading & extractiong (otherwise moviepy (legacy))
+
+   savelabeled: bool, default: True
+       If true also saves frame with predicted labels in each folder.
+
+   destfolder: string, optional
+       Specifies the destination folder that was used for storing analysis data (default is the path of the video).
+
+   Examples
+
+   Windows example for extracting the frames with default settings
+   >>> deeplabcut.extract_outlier_frames('C:\myproject\reaching-task\config.yaml',['C:\yourusername\rig-95\Videos\reachingvideo1.avi'])
+   --------
+   for extracting the frames with default settings
+   >>> deeplabcut.extract_outlier_frames('/analysis/project/reaching-task/config.yaml',['/analysis/project/video/reachinvideo1.avi'])
+   --------
+   for extracting the frames with kmeans
+   >>> deeplabcut.extract_outlier_frames('/analysis/project/reaching-task/config.yaml',['/analysis/project/video/reachinvideo1.avi'],extractionalgorithm='kmeans')
+   --------
+   for extracting the frames with kmeans and epsilon = 5 pixels.
+   >>> deeplabcut.extract_outlier_frames('/analysis/project/reaching-task/config.yaml',['/analysis/project/video/reachinvideo1.avi'],epsilon = 5,extractionalgorithm='kmeans')
+   --------
+```
