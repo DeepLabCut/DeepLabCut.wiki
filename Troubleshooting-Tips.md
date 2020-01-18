@@ -26,6 +26,11 @@ In Python & pythonw (MacOS):
 
 **conda: command not found.** Anaconda is not installed on the computer. Install Anaconda using https://conda.io/docs/user-guide/install/index.html
 
+**gcc: error: unable to find utility "gcc"**\
+**xcrun: error: invalid active developer path**\
+These errors often occur after updating MacOS. The fix is to upgrade the Xcode toolkit as follows.\
+Open Terminal, and run `xcode-select --install`, followed by `xcode-select --reset`. Restart Terminal for changes to take effect. If the error persists, enter the command `sudo xcode-select -switch /Library/Developer/CommandLineTools`. Terminal will ask for your password; note that the password is not shown as you type.
+
 During labeling videos, **OSError: [WinError 6] The handle is invalid.**  This happens on some Windows installation if ffmeg is not installed correctly. Please install ffmeghttps://video.stackexchange.com/questions/20495
 
 **Access Denied. Insufficient permission to create directories. OSError: symbolic link privilege not held.** This error is specific to the users of Windows operating system. Open command prompt with administrative rights. Use `Run as administrator' while opening the command prompt.
