@@ -12,8 +12,10 @@ Here is a guide to do this via the ".csv" route: (the pandas array route is iden
 - i.e. this file: https://github.com/AlexEMG/DeepLabCut/blob/master/examples/Reaching-Mackenzie-2018-08-30/labeled-data/reachingvideo1/CollectedData_Mackenzie.csv
 
 **Step 4**: Edit the .csv file such that it contains the X, Y pixel coordinates, the body part names, the scorer name as well as the relative path to the image: e.g. /labeled-data/somefolder/img17.jpg 
-Then make sure the scorer name, and body parts are the same in the config.yaml file. Also add for each folder a video to the `video_list` in the config.yaml file. This can also be a dummy variable, but should be e.g. 
-C://somefolder.avi if the folder is called somefolder.
+Then make sure the scorer name, and body parts are the same in the config.yaml file. 
+
+Also add for each folder a video to the `video_set` in the config.yaml file. This can also be a dummy variable, but should be e.g. 
+C://somefolder.avi if the folder is called somefolder. See demo config.yaml file for proper formatting.
 
 **Step 5**: When you are done, run ``deeplabcut.convertcsv2h5('path_to_config.yaml', scorer= 'experimenter')``
 
