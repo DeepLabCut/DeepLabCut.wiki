@@ -2,6 +2,8 @@
 
 Please find some helpful user tips and additional information in the following pages:
 
+* [FAQ](https://github.com/AlexEMG/DeepLabCut/wiki/FAQ)
+
 * [Troubleshooting Tips](https://github.com/AlexEMG/DeepLabCut/wiki/Troubleshooting-Tips)
 
 * [Summary of main functions](https://github.com/AlexEMG/DeepLabCut/wiki/DeepLabCut2.x-Quick-Guide-to-Commands)
