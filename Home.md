@@ -13,3 +13,5 @@ Please find some helpful user tips and additional information in the following p
 * [Scale up your analysis pipeline](https://github.com/AlexEMG/DeepLabCut/wiki/Batch-Processing-your-Analysis)
 
 * [How to pick a neural network](https://github.com/AlexEMG/DeepLabCut/wiki/What-neural-network-should-I-use%3F)
+
+* [Suggestions on how to write a methods section if you use DeepLabCut](https://github.com/AlexEMG/DeepLabCut/wiki/Methods)
