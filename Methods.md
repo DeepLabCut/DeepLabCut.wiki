@@ -11,8 +11,8 @@ i.e. common things one might change:
 * the `post_dist_threshold` (default is 17 and determines training resolution).
 * optimizer: do you use the default `SGD` or `ADAM`? 
 
-*** here, you should add additional citations. 
-If you used ResNets, cite Insafutdinov et al 2016 & He et al 2016. If you use the MobileNetV2s please cite Mathis et al 2019, and Sandler et al, 2018.
+*** here, you could add additional citations. 
+If you use ResNets, consider citing Insafutdinov et al 2016 & He et al 2016. If you use the MobileNetV2s consider citing Mathis et al 2019, and Sandler et al, 2018.
 
 > Mathis, A. et al. Deeplabcut: markerless pose estimation
 > of user-defined body parts with deep learning. Nature
@@ -21,6 +21,9 @@ If you used ResNets, cite Insafutdinov et al 2016 & He et al 2016. If you use th
 > Nath, T. et al. Using deeplabcut for 3d markerless pose
 > estimation across species and behaviors. Nature Protocols
 > 14, 2152–2176 (2019).
+
+> Mathis, A. et al. Pretraining boosts out-of-domain robustness for pose estimation
+> arXiv 1909.11229 (2019)
 
 > Insafutdinov, E., Pishchulin, L., Andres, B., Andriluka,
 > M. & Schiele, B. DeeperCut: A deeper, stronger, and
