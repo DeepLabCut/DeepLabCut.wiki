@@ -22,7 +22,7 @@ cfg_dlc['covering']=True
 cfg_dlc['motion_blur'] = True
 cfg_dlc['optimizer'] ="adam"
 cfg_dlc['dataset_type']='imgaug'
-cfg_dlc['multi_step']=[[1e-4, 7500], [5*1e-5, 12000], [1e-5, 50000]]
+cfg_dlc['multi_step']=[[1e-4, 7500], [5.0e-5, 12000], [1e-5, 50000]]
 
 deeplabcut.auxiliaryfunctions.write_plainconfig(trainposeconfigfile,cfg_dlc)
 
