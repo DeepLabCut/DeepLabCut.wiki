@@ -2,7 +2,7 @@
 
 
 #### **create_new_project**:
-```
+```python
 Signature: deeplabcut.create_new_project(project, experimenter, videos, working_directory=None, copy_videos=False, videotype='.avi')
 Docstring:
 Creates a new project directory, sub-directories and a basic configuration file. The configuration file is loaded with the default values. Change its parameters to your projects need.
@@ -36,11 +36,11 @@ Windows:
 >>> deeplabcut.create_new_project('reaching-task','Bill',[r'C:\yourusername
 ig-95\Videos
 eachingvideo1.avi'], copy_videos=True)
-Users must format paths with either:  r'C:\ OR 'C:\ <- i.e. a double backslash \ \ )
+Users must format paths with either:  r'C:\ OR 'C:\\ <- i.e. a double backslash \ \ )
 ```
          
 #### **extract_frames:**
-```
+```python
 Signature: deeplabcut.extract_frames(config, mode='automatic', algo='kmeans', crop=False, userfeedback=True, cluster_step=1, cluster_resizewidth=30, cluster_color=False, opencv=True, slider_width=25)
 Docstring:
 Extracts frames from the videos in the config.yaml file. Only the videos in the config.yaml will be used to select the frames.
@@ -117,7 +117,7 @@ if you need to crop or not.
 ```
 
 #### **label_frames:**
-``` 
+```python
 Signature: deeplabcut.label_frames(config, multiple=False)
 Docstring:
 Manually label/annotate the extracted frames. Update the list of body parts you want to localize in the config.yaml file first.
@@ -139,7 +139,7 @@ To label multiple individuals
 ```
   
 #### **check_labels:**
-```
+```python
 Signature: deeplabcut.check_labels(config, Labels=['+', '.', 'x'], scale=1)
 Docstring:
 Double check if the labels were at correct locations and stored in a proper file format.
@@ -166,7 +166,7 @@ for labeling the frames
 ```
    
 #### **create_training_dataset:**
-```
+```python
 Signature: deeplabcut.create_training_dataset(config, num_shuffles=1, Shuffles=None, windows2linux=False, userfeedback=False, trainIndexes=None, testIndexes=None, net_type=None, augmenter_type=None)
 Docstring:
 Creates a training dataset. Labels from all the extracted frames are merged into a single .h5 file.
@@ -210,7 +210,7 @@ Windows:
 ```
 
 #### or use **create_training_model_comparison:**
-```
+```python
 Signature: deeplabcut.create_training_model_comparison(config, trainindex=0, num_shuffles=1, net_types=['resnet_50'], augmenter_types=['default'], userfeedback=False, windows2linux=False)
 Docstring:
 Creates a training dataset with different networks and augmentation types (dataset_loader) so that the shuffles
@@ -256,7 +256,7 @@ Windows:
 ```
 
 #### **train_network:**
-```
+```python
 Signature: deeplabcut.train_network(config, shuffle=1, trainingsetindex=0, max_snapshots_to_keep=5, displayiters=None, saveiters=None, maxiters=None, allow_growth=False, gputouse=None, autotune=False, keepdeconvweights=True)
 Docstring:
 Trains the network with the labels in the training dataset.
@@ -312,7 +312,7 @@ for training the network for second shuffle of the training dataset.
 ```
 
 #### **evaluate_network:**
-```
+```python
 Signature: deeplabcut.evaluate_network(config, Shuffles=[1], trainingsetindex=0, plotting=None, show_errors=True, comparisonbodyparts='all', gputouse=None, rescale=False)
 Docstring:
 Evaluates the network based on the saved models at different stages of the training network.
@@ -360,7 +360,7 @@ If you want to plot
 ```
 
 #### **analyze_videos:**
-```
+```python
 Signature: deeplabcut.analyze_videos(config, videos, videotype='avi', shuffle=1, trainingsetindex=0, gputouse=None, save_as_csv=False, destfolder=None, batchsize=None, cropping=None, get_nframesfrommetadata=True, TFGPUinference=True, dynamic=(False, 0.5, 10))
 Docstring:
    Makes prediction based on a trained network. The index of the trained network is specified by parameters in the config file (in particular the variable 'snapshotindex')
@@ -421,7 +421,7 @@ Only videos with this extension are analyzed. The default is ``.avi``
    --------
 
    Windows example for analyzing 1 video
-   >>> deeplabcut.analyze_videos('C:\myproject\reaching-task\config.yaml',['C:\yourusername\rig-95\Videos\reachingvideo1.avi'])
+   >>> deeplabcut.analyze_videos('C:\\myproject\\reaching-task\\config.yaml',['C:\\yourusername\\rig-95\\Videos\\reachingvideo1.avi'])
    --------
 
    If you want to analyze only 1 video
@@ -447,7 +447,7 @@ Only videos with this extension are analyzed. The default is ``.avi``
 ```
 
 #### **filterpredictions:**
-```
+```python
 Signature: deeplabcut.filterpredictions(config, video, videotype='avi', shuffle=1, trainingsetindex=0, filtertype='median', windowlength=5, p_bound=0.001, ARdegree=3, MAdegree=1, alpha=0.01, save_as_csv=True, destfolder=None)
 Docstring:
 Fits frame-by-frame pose predictions with ARIMA model (filtertype='arima') or median filter (default).
@@ -513,7 +513,7 @@ deeplabcut.create_labeled_video('C:\myproject\reaching-task\config.yaml',['C:\my
 ```
 
 #### **plot_trajectories:**
-```
+```python
 Signature: deeplabcut.plot_trajectories(config, videos, videotype='.avi', shuffle=1, trainingsetindex=0, filtered=False, showfigures=False, destfolder=None)
 Docstring:
    Plots the trajectories of various bodyparts across the video.
@@ -539,7 +539,7 @@ Only videos with this extension are analyzed. The default is ``.avi``
 ```
 
 #### **create_labeled_video:**
-```
+```python
 Signature: deeplabcut.create_labeled_video(config, videos, videotype='avi', shuffle=1, trainingsetindex=0, filtered=False, save_frames=False, Frames2plot=None, delete=False, displayedbodyparts='all', codec='mp4v', outputframerate=None, destfolder=None, draw_skeleton=False, trailpoints=0, displaycropped=False)
 Docstring:
     Labels the bodyparts in a video. Make sure the video is already analyzed by the function 'analyze_video'
@@ -625,7 +625,7 @@ save_frames: bool
 
 ```
 #### **extract outlier frames:**
-```
+```python
 Signature: deeplabcut.extract_outlier_frames(config, videos, videotype='avi', shuffle=1, trainingsetindex=0, outlieralgorithm='jump', 
 comparisonbodyparts='all', epsilon=20, p_bound=0.01, ARdegree=3, MAdegree=1, alpha=0.01, extractionalgorithm='kmeans', automatic=False
 , cluster_resizewidth=30, cluster_color=False, opencv=True, savelabeled=True, destfolder=None)
