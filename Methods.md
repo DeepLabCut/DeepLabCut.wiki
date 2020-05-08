@@ -41,3 +41,5 @@ If you use ResNets, consider citing Insafutdinov et al 2016 & He et al 2016. If 
 > IEEE conference on computer vision and pattern recognition,
 > 770–778 (2016). URL https://arxiv.org/abs/
 > 1512.03385.
+
+We also have the network graphic freely available on SciDraw.io if you'd like to use it! https://scidraw.io/drawing/290
