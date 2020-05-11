@@ -21,3 +21,5 @@ Please find some helpful user tips and additional information in the following p
 * [How to use the latest code directly from GitHub](https://github.com/AlexEMG/DeepLabCut/wiki/How-to-use-the-latest-GitHub-code)
 
 * [How can I use data I labeled elsewhere?](https://github.com/AlexEMG/DeepLabCut/wiki/Using-labeled-data-in-DeepLabCut-that-was-annotated-elsewhere)
+
+*[How you use imgaug during training](https://github.com/AlexEMG/DeepLabCut/wiki/Data-Augmentation)
