@@ -1,4 +1,4 @@
-By request, we have added some notes and suggestions for you as you write up your methods sections when using DLC:
+By popular request, we have added some notes and suggestions for you as you write up your methods sections when using DLC:
 
 **Pose estimation using DeepLabCut**
 
