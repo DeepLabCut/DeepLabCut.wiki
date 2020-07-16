@@ -1,7 +1,9 @@
 ### With the release of even more network options, you now have to decide what to use! This additionally flexibility is hopefully helpful, but we want to give you some guidance on where to start.
 
 ***
-**TL;DR - your best performance for most everything is ResNet-50; MobileNetV2-1 is much faster, nearly as accurate.**
+**TL;DR - your best performance for most everything is ResNet-50; MobileNetV2-1 is much faster, needs less memory on your GPU to train and nearly as accurate.**
+
+
 ***
 ## ResNets:
 
@@ -26,7 +28,9 @@ Here are also some speed stats for analyzing videos with ResNet-50, see https://
 
 ## When should I use a MobileNet?
 
-MobileNets are fast to run, fast to train, and efficient - e.g. on CPUs they are 4 times faster, on GPUs up to 2x! So, if you don't have a GPU, and don't want to use Google COLAB, etc, then these are a great starting point. They are smaller/shallower networks though, so you don't want to be pushing in large images. So, be sure to use `deeplabcut.DownSampleVideo` on your data (which is frankly never a bad idea). The ideal videos are similarly sized to those used in other deep learning tasks, namely, around 256 by 256 (but they do NOT have to be square). 
+MobileNets are fast to run, fast to train, more memory efficient, and faster for analysis (inference) - e.g. on CPUs they are 4 times faster, on GPUs up to 2x! So, if you don't have a GPU (or a GPU with little memory), and don't want to use Google COLAB, etc, then these are a great starting point. 
+
+They are smaller/shallower networks though, so you don't want to be pushing in very large images. So, be sure to use `deeplabcut.DownSampleVideo` on your data (which is frankly never a bad idea). 
 
 Additionally, these are good options for running on "live" videos, i.e. if you want to give real-time feedback in an experiment, you can run a video around a smaller cropped area, and run this rather fast!
 
