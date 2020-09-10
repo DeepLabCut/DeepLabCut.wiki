@@ -6,7 +6,7 @@
 
 Here is a script that you can use to run video analysis over all the folders. 
 
-https://github.com/AlexEMG/DLCutils/blob/master/scale_analysis_oversubfolders.py
+https://github.com/DeepLabCut/DLCutils/tree/master/SCALE_YOUR_ANALYSIS
 
 Note, if a video is analyzed already, it will not be analyzed again! Alternatively, you can push the outputs elsewhere with the flag `destfolder`. See your options by typing: `deeplabcut.analyze_videos?`
 
