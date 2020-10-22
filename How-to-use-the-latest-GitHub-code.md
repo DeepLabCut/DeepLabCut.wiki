@@ -12,7 +12,7 @@ But, sometimes we add things to the repo that are not yet integrated, or you mig
 
 ![](https://images.squarespace-cdn.com/content/v1/57f6d51c9f74566f55ecf271/1581984907363-G8AFGX4V20Y1XD1PSZAK/ke17ZwdGBToddI8pDm48kGJBV0_F4LE4_UtCip_K_3lZw-zPPgdn4jUwVcJE1ZvWEtT5uBSRWt4vQZAgTJucoTqqXjS3CfNDSuuf31e0tVE0ejQCe16973Pm-pux3j5_Oqt57D2H0YbaJ3tl8vn_eR926scO3xePJoa6uVJa9B4/gitclone.png?format=500w)
 
-- then in the terminal type: `git clone https://github.com/AlexEMG/DeepLabCut.git`
+- then in the terminal type: `git clone https://github.com/DeepLabCut/DeepLabCut.git`
 
 **Step 2:**
 
