@@ -26,6 +26,8 @@ In Python & pythonw (MacOS):
 
 **conda: command not found.** Anaconda is not installed on the computer. Install Anaconda using https://conda.io/docs/user-guide/install/index.html
 
+FFmpeg should always install with opencv (a dependency we have), but occasionally some users need to install it again, especially on Windows. Here is how: https://www.wikihow.com/Install-FFmpeg-on-Windows
+
 **gcc: error: unable to find utility "gcc"**\
 **xcrun: error: invalid active developer path**\
 These errors often occur after updating MacOS. The fix is to upgrade the Xcode toolkit as follows.\
