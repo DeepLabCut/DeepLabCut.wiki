@@ -13,10 +13,8 @@ You can look at what types of augmentation are available to you (or edit those f
 shuffle=0
 trainingsetindex=0
 
-#load the config file
-cfg = deeplabcut.auxiliaryfunctions.read_config(path_config_file)
 #get path to the model configuration files
-trainposeconfigfile,testposeconfigfile,snapshotfolder=deeplabcut.return_train_network_path(path_config_file, shuffle=shuffle ,trainFraction=cfg["TrainingFraction"][trainingsetindex])
+trainposeconfigfile,testposeconfigfile,snapshotfolder=deeplabcut.return_train_network_path(path_config_file, shuffle=shuffle ,trainingsetindex=trainingsetindex)
 
 #load the training config file and change various parameters:
 cfg_dlc=deeplabcut.auxiliaryfunctions.read_plainconfig(trainposeconfigfile)
