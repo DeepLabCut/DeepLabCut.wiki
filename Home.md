@@ -1,5 +1,7 @@
 **Welcome to the DeepLabCut wiki!**
 
+# **PLEASE NOTE WE HAVE MOVED MOST ALL CONTENT (PLUS MORE!) TO THE NEW DOCS AND COOKBOOK PAGES: https://deeplabcut.github.io/DeepLabCut**
+
 Please find some helpful user tips and additional information in the following pages:
 
 * [FAQ](https://github.com/AlexEMG/DeepLabCut/wiki/FAQ)
