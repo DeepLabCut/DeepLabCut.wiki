@@ -64,5 +64,5 @@ deeplabcut.plot_trajectories(config_path, [‘path of video 1’,‘path of vide
 
 Create a video:
 ```
-deeplabcut.create_labeled_video(config_path, [‘path of video 1’,‘path of video2’,..]filtered=True)
+deeplabcut.create_labeled_video(config_path, [‘path of video 1’,‘path of video2’,..], filtered=True)
 ```
